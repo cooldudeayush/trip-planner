@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Kasol trip planner</title>
-<meta name="claude:search" content="An interactive group trip planner from Delhi to Kasol and Choj in late December. Choose places, treks, buses and stays and see the day-by-day itinerary, budget per person and checklist update. Works like a shared travel itinerary and cost calculator.">
-<meta name="description" content="Delhi to Kasol and Choj, 23 to 25 December. Plan, stays, buses and budget in one place.">
-<meta property="og:title" content="Kasol trip planner">
-<meta property="og:description" content="Delhi to Kasol and Choj, 23 to 25 December. Plan, stays, buses and budget in one place.">
+<title>Himachal trip planner</title>
+<meta name="claude:search" content="An editable group trip planner from Delhi to Kasol, Old Manali or Kalpa. Set departure date and time, add places and stays, and see a timed itinerary with buffers, clashes and budget per person. Works like a travel itinerary builder.">
+<meta name="description" content="Plan a trip from Delhi to Kasol, Old Manali or Kalpa: dates, places, stays and budget.">
+<meta property="og:title" content="Himachal trip planner">
+<meta property="og:description" content="Plan a trip from Delhi to Kasol, Old Manali or Kalpa: dates, places, stays and budget.">
 <meta property="og:image" content="https://cooldudeayush.github.io/trip-planner/img/market.jpg">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;700&display=swap">
@@ -186,12 +186,65 @@ footer{margin-top:26px;font-size:12.5px;color:var(--muted)}
  .stats{grid-template-columns:repeat(2,1fr)}
  .hero{min-height:300px}
 }
+
+/* planner */
+.steps{display:flex;flex-direction:column;gap:14px;margin-top:6px}
+.qhead{display:flex;gap:12px;align-items:center;margin-bottom:12px}
+.qhead .n{width:30px;height:30px;border-radius:99px;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font:800 14px var(--display);flex:none}
+.qhead h3{font-size:19px}
+.fields{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.fields label,.edit label{display:flex;flex-direction:column;gap:3px;font-size:12px;font-weight:700;color:var(--muted)}
+input[type=date],input[type=time],input[type=text]{font:500 15px var(--body);min-height:40px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:6px 10px;max-width:100%}
+select{max-width:100%}
+.optlist{display:flex;flex-direction:column;gap:6px;margin-top:10px;max-height:290px;overflow:auto;padding:3px}
+.optrow{display:flex;gap:8px;align-items:center}
+.optrow>button{flex:1;display:flex;justify-content:space-between;gap:10px;align-items:center;text-align:left;font:500 14px var(--body);background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:9px 12px;cursor:pointer;min-width:0}
+.optrow>button span:first-child{display:flex;flex-direction:column;min-width:0}
+.optrow>button .price{font-size:16px}
+.optrow.sel>button{border-color:var(--accent);background:var(--soft);box-shadow:0 0 0 1px var(--accent)}
+.optrow>a{font-weight:700;font-size:13px}
+.bases{display:grid;gap:10px;grid-template-columns:repeat(3,1fr)}
+.basecard{position:relative;overflow:hidden;border:2px solid transparent;border-radius:16px;padding:0;min-height:150px;background:#0e2b29;color:#fff;cursor:pointer;text-align:left;display:flex;align-items:flex-end;font:500 13px var(--body)}
+.basecard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
+.basecard .in{position:relative;display:flex;flex-direction:column;gap:2px;padding:12px;width:100%;text-shadow:0 1px 4px rgba(0,0,0,.8)}
+.basecard b{font:800 19px var(--display)}
+.basecard.sel{border-color:var(--f-yellow);box-shadow:0 0 0 2px var(--f-yellow)}
+.basecard.sel img{opacity:.8}
+.night{display:grid;grid-template-columns:minmax(120px,190px) minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}
+.night:first-child{border-top:0}
+.night label{display:flex;flex-direction:column;min-width:0}
+.night select{width:100%;min-width:0}
+.quick{display:flex;flex-wrap:wrap;gap:7px}
+.addchip{font:500 13.5px var(--body);border:1px dashed var(--line);background:var(--surface);color:var(--ink);border-radius:99px;padding:7px 13px;cursor:pointer}
+.addchip span{color:var(--muted);font-size:12px}
+.addchip.on{border-style:solid;border-color:var(--accent);background:var(--soft)}
+.plan{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+.plan .fixed{display:grid;grid-template-columns:52px 1fr;gap:10px;font-size:14px;color:var(--muted)}
+.plan .fixed time{font-weight:700;font-variant-numeric:tabular-nums}
+.stop{border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:12px;padding:10px 12px;background:var(--bg)}
+.stop.bad{border-left-color:var(--bad)}
+.stophead{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;position:relative;padding-right:34px}
+.del{position:absolute;right:-4px;top:-4px;width:32px;height:32px;border:0;border-radius:8px;background:transparent;color:var(--muted);font:700 20px var(--body);cursor:pointer}
+.del:hover{background:var(--bad-bg);color:var(--bad)}
+.edit{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.edit input,.edit select{min-height:36px;padding:4px 8px;font-size:14px}
+.stepper.small button{width:36px;height:36px;font-size:18px}
+.stepper output{min-width:62px;text-align:center;font:700 14px var(--body);color:var(--ink)}
+.issue{margin-top:6px;font-size:13px;font-weight:700;color:var(--bad)}
+.planbar{position:sticky;top:57px;z-index:10;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 14px;box-shadow:var(--shadow);margin:12px 0}
+@media (max-width:760px){
+ .bases{grid-template-columns:1fr}
+ .basecard{min-height:104px}
+ .night{grid-template-columns:minmax(0,1fr) auto}
+ .night label{grid-column:1/-1}
+ .planbar{position:static}
+}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <header class="top"><div class="wrap">
-  <a class="brand" href="#trip">Kasol trip</a>
+  <a class="brand" href="#trip">Trip planner</a>
   <nav class="tabs" aria-label="Sections"></nav>
   <span class="pill num" id="navTotal"></span>
   <button class="iconbtn" id="themeBtn" aria-label="Switch light or dark"><svg class="ic" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
@@ -201,62 +254,82 @@ footer{margin-top:26px;font-size:12.5px;color:var(--muted)}
 <main class="wrap">
   <section id="v-trip">
     <div class="hero">
-      <img src="img/market.jpg" alt="Parvati river running through pine forest at Kasol">
+      <img id="heroImg" src="img/market.jpg" alt="">
       <span class="credit" id="heroCredit"></span>
       <div class="in">
         <span class="count" id="countdown"></span>
-        <h1>Kasol and Choj,<br>23 to 25 December</h1>
-        <p>Six of us, leaving Delhi on the night of the 22nd. Tap anything to change it.</p>
+        <h1 id="heroTitle">Kasol trip</h1>
+        <p id="heroSub"></p>
+        <p style="margin-top:12px"><a class="btn primary" href="#plan">Edit the plan</a></p>
       </div>
     </div>
     <svg class="flags" viewBox="0 0 400 22" preserveAspectRatio="none" aria-hidden="true" id="flags"></svg>
     <div class="stats" id="stats"></div>
     <div id="warnings"></div>
-
-    <h2>Book these three</h2>
+    <h2>Bookings</h2>
     <div class="grid" id="booking"></div>
-
     <h2>Day by day</h2>
-    <div class="chips" id="dayChips"></div>
-    <div id="days" style="margin-top:10px"></div>
-
-    <h2>Route by height</h2>
-    <div class="card"><div class="scroll" id="route"></div><p class="small muted">Tap a stop to see it.</p></div>
-
+    <div id="days"></div>
+    <h2>Your route</h2>
+    <div class="card"><div class="scroll" id="route"></div><p class="small muted">Stops in the order you visit them. Tap one for details.</p></div>
     <h2>Budget per person</h2>
     <div class="card">
       <div id="budget"></div>
       <div class="row" style="margin-top:14px;gap:22px">
         <div><label class="small muted" for="food">Food per day (₹)</label><br><span class="stepper"><button data-step="food" data-by="-50" aria-label="Less food money">−</button><input type="number" id="food" min="0" step="50"><button data-step="food" data-by="50" aria-label="More food money">+</button></span></div>
-        <div><label class="small muted" for="buffer">Spare money (₹)</label><br><span class="stepper"><button data-step="buffer" data-by="-250" aria-label="Less spare money">−</button><input type="number" id="buffer" min="0" step="250"><button data-step="buffer" data-by="250" aria-label="More spare money">+</button></span></div>
+        <div><label class="small muted" for="spare">Spare money (₹)</label><br><span class="stepper"><button data-step="spare" data-by="-250" aria-label="Less spare money">−</button><input type="number" id="spare" min="0" step="250"><button data-step="spare" data-by="250" aria-label="More spare money">+</button></span></div>
       </div>
     </div>
-
     <div class="row" style="margin-top:18px">
       <button class="btn primary" data-share="1">Share with the group</button>
-      <button class="btn" id="resetBtn">Back to our recommended plan</button>
+      <button class="btn" id="resetBtn">Back to our Kasol plan</button>
     </div>
-    <footer>
-      <p><span id="sync">Choices are saved on this device.</span> Prices for these dates were seen on 13 December 2026 and change quickly, so check before paying.</p>
-    </footer>
+    <footer><p><span id="sync">This plan is saved on this device.</span> Prices were seen on 13 and 14 December 2026 and change quickly. Travel times and ride costs are rough estimates.</p></footer>
+  </section>
+
+  <section id="v-plan" hidden>
+    <h2>Build your trip</h2>
+    <p class="muted">Answer in order. Everything can be changed later.</p>
+    <div class="steps">
+      <div class="card"><div class="qhead"><span class="n">1</span><h3>Where do you want to go?</h3></div><div class="bases" id="baseCards"></div></div>
+      <div class="card"><div class="qhead"><span class="n">2</span><h3>When are you leaving Delhi?</h3></div>
+        <div class="fields"><label>Date<input type="date" id="leaveDate"></label><label>Time<input type="time" id="leaveTime"></label></div>
+        <p id="arriveNote"></p><div id="outOpts"></div></div>
+      <div class="card"><div class="qhead"><span class="n">3</span><h3>When do you head back?</h3></div>
+        <div class="fields"><label>Date<input type="date" id="backDate"></label><label>Time<input type="time" id="backTime"></label></div>
+        <p id="homeNote"></p><div id="backOpts"></div></div>
+      <div class="card"><div class="qhead"><span class="n">4</span><h3>Where do you sleep each night?</h3></div><div id="nightList"></div></div>
+      <div class="card"><div class="qhead"><span class="n">5</span><h3>What do you want to see?</h3></div>
+        <p class="small muted" style="margin-bottom:10px">Tap a place to add it at the next free time. The time shown includes getting there and back.</p>
+        <div class="quick" id="quickAdd"></div>
+        <form id="customForm" class="fields" style="margin:14px 0 0;align-items:flex-end"><label style="flex:1;min-width:160px">Add your own stop<input type="text" id="customName" maxlength="60" placeholder="Bonfire, shopping, rest"></label><label>Hours<input type="number" id="customHours" min="0.5" max="14" step="0.5" value="1"></label><button class="btn" type="submit">Add stop</button></form>
+      </div>
+    </div>
+    <h2 id="tlHead">6. Your timeline</h2>
+    <div class="planbar">
+      <div id="planTotal"></div>
+      <div class="row">
+        <span class="small muted">Buffer between stops</span>
+        <span class="stepper small"><button data-buf="-15" id="bufLess" aria-label="Less buffer">−</button><output id="bufVal"></output><button data-buf="15" id="bufMore" aria-label="More buffer">+</button></span>
+        <button class="btn primary" id="arrangeBtn">Fix timings</button>
+        <button class="btn" id="suggestBtn">Suggest a plan</button>
+        <button class="btn" id="clearBtn">Clear stops</button>
+      </div>
+    </div>
+    <div id="planWarn"></div>
+    <div id="timeline" style="margin-top:10px"></div>
   </section>
 
   <section id="v-places" hidden>
     <h2>Places</h2>
-    <p class="muted">Flip the switch to add or remove a place. Tap a photo for details. Photos show other seasons.</p>
+    <p class="muted">Switch a place on to put it in the plan. Tap a photo for details. Photos show other seasons.</p>
     <div class="chips" id="placeChips" style="margin:12px 0"></div>
     <div id="placeList"></div>
   </section>
 
-  <section id="v-travel" hidden>
-    <h2>Travel</h2>
-    <div class="chips" id="travelChips" style="margin-bottom:12px"></div>
-    <div id="travelList"></div>
-  </section>
-
   <section id="v-stay" hidden>
     <h2>Stay</h2>
-    <p class="muted">23 to 25 December, 2 nights, six people, taxes included.</p>
+    <p class="muted">Six people, taxes included, checked for late December.</p>
     <div class="toolbar">
       <input type="search" id="staySearch" placeholder="Search by name" aria-label="Search stays by name">
       <select id="staySort" aria-label="Sort stays"><option value="pick">Recommended first</option><option value="price">Lowest price</option><option value="rating">Highest rating</option></select>
@@ -277,378 +350,529 @@ footer{margin-top:26px;font-size:12.5px;color:var(--muted)}
 <script>
 (function(){
 "use strict";
-var INFO={"manikaran": {"q": "Gurudwara Sahib Manikaran", "a": "Hari Har Ghat, Manikaran Road, Manikaran 175105", "r": "4.7 (49,438)", "k": "Sikh gurudwara and Shiva temple beside natural hot springs.", "b": "Soak in the hot water, then eat the free community meal.", "cap": "Manikaran and the Parvati river", "by": "Yukti2001", "lic": "CC BY-SA 4.0", "src": "https://commons.wikimedia.org/wiki/File:Manikaran_Sahib_Gurudwara.jpg"}, "chalal": {"q": "Chalal Trek Trail Kasol", "a": "Chalal, Kasol 175105", "r": "4.5 (4,998)", "k": "Pine forest path along the river with small cafés.", "b": "An easy, quiet walk away from the market noise.", "cap": "Footbridge at Kasol", "by": "Pinakpani", "lic": "CC BY-SA 4.0", "src": "https://commons.wikimedia.org/wiki/File:Kasol_Bridge_at_Kasol_05.jpg"}, "market": {"q": "Kasol Market", "a": "Grahan Street, Kasol 175105", "r": "4.3 (3,180)", "k": "Cafés, Israeli food and handmade clothes.", "b": "Evening food and a sit by the Parvati river.", "cap": "Parvati river at Kasol", "by": "Alok Kumar", "lic": "CC BY-SA 4.0", "src": "https://commons.wikimedia.org/wiki/File:Parvati_Valley_river_kasol.jpg"}, "malana": {"q": "Malana, Himachal Pradesh", "a": "Malana 175105", "r": "", "k": "A very old village that runs itself by its own council and customs.", "b": "The valley setting and village architecture. Do not touch temples or walls, and ask before taking photos.", "cap": "Malana village", "by": "Greenpenguin3459", "lic": "CC BY-SA 4.0", "src": "https://commons.wikimedia.org/wiki/File:Malana_village,_Himachal_Pradesh.jpg"}, "tosh": {"q": "Tosh, Himachal Pradesh", "a": "Tosh 175105, about 2,400 m", "r": "", "k": "Wooden houses and wide views of snow peaks.", "b": "Cafés with mountain views at the top of the village.", "cap": "Snow peaks seen near Tosh", "by": "Timothy A. Gonsalves", "lic": "CC BY-SA 4.0", "src": "https://commons.wikimedia.org/wiki/File:Snow_Parbati_Range_Tosh_Kutla_Himachal_Nov21_D72_21076.jpg"}, "kalga": {"q": "Pulga, Himachal Pradesh", "a": "Pulga and Kalga, near Barshaini 175105", "r": "", "k": "Apple orchards at Kalga and deep forest at Pulga.", "b": "A short uphill walk into a much quieter side of the valley.", "cap": "Apple trees at Kalga", "by": "Timothy A. Gonsalves", "lic": "CC BY-SA 4.0", "src": "https://commons.wikimedia.org/wiki/File:Apple_Trees_Kalga_Parbati_Himachal_Nov21_D72_21298.jpg"}, "naggar": {"q": "Naggar Castle", "a": "Patlikuhal to Naggar Road, Naggar 175130", "r": "4.2 (18,128)", "k": "A stone and wood castle from the 15th century. Google and recent visitors report it closed for restoration.", "b": "The temple in the courtyard is reported open. The Roerich art gallery is nearby.", "cap": "Naggar Castle", "by": "Akshat Sharma", "lic": "CC BY-SA 4.0", "src": "https://commons.wikimedia.org/wiki/File:NaggarCastleRainyDay.jpg"}, "oldmanali": {"q": "Old Manali", "a": "Old Manali, Manali 175131", "r": "", "k": "Lanes of cafés, apple orchards and the Manu temple.", "b": "Café hopping and a walk up to Manu temple.", "cap": "Bridge into Old Manali", "by": "Michael Goodine", "lic": "CC BY 4.0", "src": "https://commons.wikimedia.org/wiki/File:Michael_Goodine,_Bridge_in_Old_Manali_DSC01270.jpg"}, "mall": {"q": "Mall Road Manali", "a": "Mall Road, Manali 175131", "r": "4.5 (3,144)", "k": "Main market for shawls, woollens and street food.", "b": "Momos and Christmas Eve crowds.", "cap": "Mall Road, Manali", "by": "Tanweer Morshed", "lic": "CC BY-SA 4.0", "src": "https://commons.wikimedia.org/wiki/File:Mall_road,_Manali_02_by_Tanweer.JPG"}, "solang": {"q": "Solang Valley", "a": "Solang, Burwa 175103", "r": "4.4 (595)", "k": "Snow slopes, paragliding, zip line and ropeway.", "b": "Snow play with mountains all round. Agree activity prices before you start.", "cap": "Solang Valley under snow", "by": "Bleezebub", "lic": "CC BY-SA 4.0", "src": "https://commons.wikimedia.org/wiki/File:Solang_valley_under_snow,_2015.jpg"}, "sissu": {"q": "Sissu Waterfall", "a": "Sissu, Lahaul 175140", "r": "4.7 (1,291)", "k": "Waterfall and lake in the valley across the Atal Tunnel.", "b": "The drive through the tunnel into a snowier landscape.", "cap": "Sissu from above", "by": "Navneet Sharma", "lic": "CC BY-SA 4.0", "src": "https://commons.wikimedia.org/wiki/File:Top_View_of_Sissu_,_Lahaul.jpg"}, "hadimba": {"q": "Hadimba Devi Temple", "a": "Siyal, Manali 175131", "r": "4.6 (50,830)", "k": "Wooden temple from the 1500s inside a cedar forest.", "b": "The carved woodwork and the forest walk around it.", "cap": "Hadimba Devi Temple", "by": "Gerd Eichmann", "lic": "CC BY 4.0", "src": "https://commons.wikimedia.org/wiki/File:Manali-Hidimba-Devi-Tempel-07-2016-gje.jpg"}, "vashisht": {"q": "Shri Vasishtha Temple Vashisht", "a": "Vashisht village, Manali 175103", "r": "4.5 (27,834)", "k": "Carved wooden temple with hot spring baths.", "b": "A hot bath on a cold day.", "cap": "Vashisht temple", "by": "Sharvipul", "lic": "CC BY-SA 4.0", "src": "https://commons.wikimedia.org/wiki/File:Vashisht_temple_near_manali.jpg"}};
-var N=6, NIGHTS=2;
+var IMG={"manikaran": {"by": "Yukti2001", "lic": "CC BY-SA 4.0", "src": "https://commons.wikimedia.org/wiki/File:Manikaran_Sahib_Gurudwara.jpg"}, "chalal": {"by": "Pinakpani", "lic": "CC BY-SA 4.0", "src": "https://commons.wikimedia.org/wiki/File:Kasol_Bridge_at_Kasol_05.jpg"}, "market": {"by": "Alok Kumar", "lic": "CC BY-SA 4.0", "src": "https://commons.wikimedia.org/wiki/File:Parvati_Valley_river_kasol.jpg"}, "malana": {"by": "Greenpenguin3459", "lic": "CC BY-SA 4.0", "src": "https://commons.wikimedia.org/wiki/File:Malana_village,_Himachal_Pradesh.jpg"}, "tosh": {"by": "Timothy A. Gonsalves", "lic": "CC BY-SA 4.0", "src": "https://commons.wikimedia.org/wiki/File:Snow_Parbati_Range_Tosh_Kutla_Himachal_Nov21_D72_21076.jpg"}, "kalga": {"by": "Timothy A. Gonsalves", "lic": "CC BY-SA 4.0", "src": "https://commons.wikimedia.org/wiki/File:Apple_Trees_Kalga_Parbati_Himachal_Nov21_D72_21298.jpg"}, "naggar": {"by": "Akshat Sharma", "lic": "CC BY-SA 4.0", "src": "https://commons.wikimedia.org/wiki/File:NaggarCastleRainyDay.jpg"}, "oldmanali": {"by": "Michael Goodine", "lic": "CC BY 4.0", "src": "https://commons.wikimedia.org/wiki/File:Michael_Goodine,_Bridge_in_Old_Manali_DSC01270.jpg"}, "mall": {"by": "Tanweer Morshed", "lic": "CC BY-SA 4.0", "src": "https://commons.wikimedia.org/wiki/File:Mall_road,_Manali_02_by_Tanweer.JPG"}, "solang": {"by": "Bleezebub", "lic": "CC BY-SA 4.0", "src": "https://commons.wikimedia.org/wiki/File:Solang_valley_under_snow,_2015.jpg"}, "sissu": {"by": "Navneet Sharma", "lic": "CC BY-SA 4.0", "src": "https://commons.wikimedia.org/wiki/File:Top_View_of_Sissu_,_Lahaul.jpg"}, "hadimba": {"by": "Gerd Eichmann", "lic": "CC BY 4.0", "src": "https://commons.wikimedia.org/wiki/File:Manali-Hidimba-Devi-Tempel-07-2016-gje.jpg"}, "vashisht": {"by": "Sharvipul", "lic": "CC BY-SA 4.0", "src": "https://commons.wikimedia.org/wiki/File:Vashisht_temple_near_manali.jpg"}, "manu": {"by": "Vineet Timble", "lic": "CC BY-SA 4.0", "src": "https://commons.wikimedia.org/wiki/File:Vineet_Timble,_Manu_Temple,_Manali_(2).jpg"}, "bijli": {"by": "Chinchu.c", "lic": "CC BY-SA 4.0", "src": "https://commons.wikimedia.org/wiki/File:Bijli_Mahadev_Temple_Board.jpg"}, "kheerganga": {"by": "Photos Worldwide", "lic": "CC0", "src": "https://commons.wikimedia.org/wiki/File:Kheerganga_is_a_pious_hot_water_spring_Himachal_India.jpg"}, "barshaini": {"by": "Timothy A. Gonsalves", "lic": "CC BY-SA 4.0", "src": "https://commons.wikimedia.org/wiki/File:Barshaini_Close_Parbati_Himachal_Nov21_D72_21273.jpg"}, "kalpa": {"by": "Goutam1962", "lic": "CC BY-SA 4.0", "src": "https://commons.wikimedia.org/wiki/File:Kinnaur_Kailash_from_Kalpa_on_june_2015.jpg"}, "chini": {"by": "Tanvi.sharmaaa", "lic": "CC BY 4.0", "src": "https://commons.wikimedia.org/wiki/File:Narayan_Nagini_Temple,_Kinnaur.jpg"}, "peo": {"by": "John Hill", "lic": "CC BY-SA 3.0", "src": "https://commons.wikimedia.org/wiki/File:Main_street,_Reckong_peo_2010.jpg"}, "kothi": {"by": "Sumita Roy Dutta", "lic": "CC BY-SA 4.0", "src": "https://commons.wikimedia.org/wiki/File:Entrance_of_Chandika_Devi_Temple_Kothi.jpg"}, "kamru": {"by": "Ashish Gupta", "lic": "CC BY 2.0", "src": "https://commons.wikimedia.org/wiki/File:Artwork_in_wood_at_the_Kamru_fort_Sangla_(18426847929).jpg"}, "chitkul": {"by": "Smathur910", "lic": "CC BY-SA 4.0", "src": "https://commons.wikimedia.org/wiki/File:Chitkul_the_last_village_of_India.jpg"}, "suicide": {"by": "Rahulraees", "lic": "CC BY-SA 4.0", "src": "https://commons.wikimedia.org/wiki/File:Kalpa_suicide_point.jpg"}};
+var N=6;
+var mapLink=function(q){return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q)};
+var BASES={
+ kasol:{n:'Kasol',sub:'Parvati valley with Choj and Tosh',hrs:'about 9 to 11 h from Delhi',alt:1580,img:'market',stay:'brahma',out:'malanat',back:'laxmi20'},
+ manali:{n:'Old Manali',sub:'Snow, temples, cafés and Solang',hrs:'about 12 to 14 h from Delhi',alt:2050,img:'oldmanali',stay:'hostelgia',out:'hrtcm',back:'laxmim'},
+ kalpa:{n:'Kalpa',sub:'Quiet Kinnaur village facing Kinnaur Kailash',hrs:'about 18 to 20 h from Delhi',alt:2960,img:'kalpa',stay:'mahabodhi',out:'hrtck',back:'hrtckb'}
+};
+/* h: hours there. tr: hours one way from the base. ride/cost: shared vehicle and its group price both ways. */
+var P=function(id,base,n,h,tr,ride,cost,alt,k,d,extra){var o={id:id,base:base,n:n,h:h,tr:tr,ride:ride,cost:cost,alt:alt,k:k,d:d,q:n+', Himachal Pradesh'};for(var x in extra)o[x]=extra[x];return o};
+var PLACES=[
+ P('choj','kasol','Choj village',1.5,0.4,'',0,1600,'Quiet village across the Parvati, reached over a footbridge.','Evening walk among guesthouses and cafés.',{pop:1,eve:1,q:'Choj bridge Kasol'}),
+ P('manikaran','kasol','Manikaran',2.5,0.3,'manikaran',600,1760,'Gurudwara, Shiva temple and natural hot springs.','Hot spring bath and the free community meal.',{pop:1,q:'Gurudwara Sahib Manikaran'}),
+ P('chalal','kasol','Chalal walk',1.5,0.4,'',0,1600,'Pine forest path along the river with small cafés.','An easy, quiet walk.',{pop:1,q:'Chalal Trek Trail Kasol'}),
+ P('market','kasol','Kasol market and river',2,0,'',0,1580,'Cafés, Israeli food and handmade clothes.','Sit by the river in the evening.',{pop:1,eve:1,q:'Kasol Market'}),
+ P('naturepark','kasol','Nature Park Kasol',1,0.2,'',0,1580,'Deodar park beside the river near the market.','A short, easy stroll.',{q:'Nature Park Kasol'}),
+ P('katagla','kasol','Katagla village',1.5,0.3,'',0,1600,'Small riverside village with cafés, a short walk from Kasol.','Slow breakfast away from the crowd.',{q:'Katagla Kasol'}),
+ P('barshaini','kasol','Barshaini viewpoint',0.7,1,'barshaini',2400,2200,'Road end of the valley with a dam and mountain views.','Easy stop on the way to Tosh or Kalga.',{q:'Barshaini Bus Stand'}),
+ P('tosh','kasol','Tosh',4,1.5,'barshaini',2400,2400,'Wooden houses and wide views of snow peaks.','Your best snow chance near Kasol. The road can close after snow.',{pop:1}),
+ P('kalga','kasol','Kalga',2,1.5,'barshaini',2400,2300,'Apple orchards and a very quiet village.','A 20 to 40 minute uphill walk from Barshaini.',{}),
+ P('pulga','kasol','Pulga',2.5,1.7,'barshaini',2400,2200,'Deep forest often called the fairy forest.','Uphill walk from Barshaini.',{}),
+ P('tulga','kasol','Tulga',1.5,1.7,'barshaini',2400,2250,'Tiny orchard village near Pulga and Kalga.','Good if you want silence.',{}),
+ P('malana','kasol','Malana',3,2,'malana',2250,2650,'Very old village run by its own council and customs.','Day visit only. Do not touch temples or walls.',{q:'Malana village Himachal'}),
+ P('rasol','kasol','Rasol trek',2,3,'guide-rasol',2000,2200,'Forest trail to a small hill village above Chalal.','A full day. Snow or ice can make it unsafe.',{warn:'Trail may be snowed in'}),
+ P('grahan','kasol','Grahan village trek',1.5,4,'guide-grahan',2000,2350,'Remote village reached only on foot.','A very long day. Take a local guide.',{warn:'Trail may be snowed in'}),
+ P('kheerganga','kasol','Kheerganga trek',1.5,4.5,'barshaini',2400,2950,'Hot spring meadow above Barshaini.','Usually shut in winter. Check locally before even planning it.',{warn:'Usually closed in December'}),
+ P('naggar','kasol','Naggar',2,2,'naggar',5000,1760,'Old castle, art gallery and valley views.','The castle is reported closed for restoration.',{warn:'Castle reported closed',q:'Naggar Castle'}),
+ P('bijli','kasol','Bijli Mahadev',2,3,'bijli',4500,2450,'Hilltop Shiva temple above Kullu with a wide view.','Includes an uphill walk. The temple usually closes in peak winter.',{warn:'May be closed in winter'}),
+
+ P('oldmanali','manali','Old Manali lanes',2,0,'',0,2050,'Cafés, apple orchards and small shops.','Café hopping.',{pop:1,eve:1,q:'Old Manali'}),
+ P('manu','manali','Manu temple',1,0.2,'',0,2100,'Temple to the sage Manu at the top of Old Manali.','Short uphill walk with views.',{pop:1,q:'Manu Temple Old Manali'}),
+ P('hadimba','manali','Hadimba temple',1.5,0.3,'town',300,2050,'Wooden temple from the 1500s in a cedar forest.','Carved woodwork and the forest around it.',{pop:1,q:'Hadimba Devi Temple'}),
+ P('mall','manali','Mall Road',2,0.3,'town',300,2050,'Main market for shawls, woollens and street food.','Lively on Christmas Eve.',{pop:1,eve:1,q:'Mall Road Manali'}),
+ P('vashisht','manali','Vashisht hot springs',2,0.4,'town',300,2100,'Carved temple with hot spring baths.','A hot bath on a cold day.',{q:'Vashisht Temple Manali'}),
+ P('jogini','manali','Jogini falls',1.5,1,'town',300,2200,'Waterfall on a short trek above Vashisht.','It can partly freeze. Watch for ice.',{}),
+ P('solang','manali','Solang Valley',4,0.8,'solang',4000,2560,'Snow slopes, paragliding, zip line and ropeway.','Agree activity prices first. Police may stop vehicles short on snow days.',{pop:1}),
+ P('sethan','manali','Sethan village',3,1,'sethan',3000,2700,'Small snowy hamlet above Manali.','Igloos usually start in mid January. The road can be snowed in.',{warn:'4x4 may be needed'}),
+ P('atal','manali','Atal Tunnel south end',1,1,'sissu',5500,3050,'Entrance of the high tunnel to Lahaul.','Only when police allow tourist vehicles.',{warn:'May be shut after snow',q:'Atal Tunnel South Portal'}),
+ P('sissu','manali','Sissu',2.5,1.7,'sissu',5500,3100,'Waterfall and lake across the Atal Tunnel.','Snowier than Manali. Leave before evening ice.',{warn:'May be shut after snow'}),
+ P('gulaba','manali','Gulaba',2,1.2,'gulaba',4500,2900,'Snow point on the Rohtang road.','Often restricted in winter.',{warn:'Often restricted'}),
+ P('naggarm','manali','Naggar from Manali',2,0.9,'naggar',3500,1760,'Old castle, art gallery and valley views.','The castle is reported closed for restoration.',{warn:'Castle reported closed',img:'naggar',q:'Naggar Castle'}),
+
+ P('chini','kalpa','Kalpa village and temples',2.5,0,'',0,2960,'Wooden houses, Narayan Nagini temple and Kinnaur Kailash views.','Catch sunrise on the peaks.',{pop:1,q:'Narayan Nagini Temple Kalpa'}),
+ P('roghi','kalpa','Roghi village',2,0.4,'roghi',1200,2900,'Old village on a cliff road from Kalpa.','Walk it on a clear day.',{pop:1}),
+ P('suicide','kalpa','Suicide Point',0.7,0.3,'roghi',1200,2900,'Sheer cliff viewpoint on the Roghi road.','Stay behind the edge and avoid ice.',{pop:1,q:'Suicide Point Kalpa'}),
+ P('peo','kalpa','Reckong Peo market',1.5,0.4,'peo',800,2290,'District town with the market and ATMs.','Stock up on cash and supplies.',{}),
+ P('kothi','kalpa','Kothi temple',1,0.5,'peo',800,2300,'Temple and pond in a village near Reckong Peo.','A calm short visit.',{q:'Kothi Temple Kinnaur'}),
+ P('kamru','kalpa','Sangla and Kamru Fort',2.5,2.5,'sangla',5000,2700,'Old fort-temple above the Sangla valley.','Long day. Check the road first.',{q:'Kamru Fort Sangla'}),
+ P('chitkul','kalpa','Chitkul',1,3.5,'sangla',6500,3450,'Last village on the Baspa river.','Often cut off from December to March.',{warn:'Often closed in winter'})
+];
+/* Stays: price per night for six, taxes included, seen 13 and 14 Dec 2026 */
+var S=function(id,area,k,n,night,info,ref,tags,warn){return {id:id,base:area==='tosh'?'kasol':area==='sangla'?'kalpa':area==='choj'?'kasol':area,area:area,k:k,n:n,night:night,info:info,ref:ref,tags:tags||[],warn:warn}};
+var STAYS=[
+ S('brahma','choj','r','House of Brahma',6752,'9.3 (44) · 3 double rooms','wonder-hill',['Our pick','Pay at property'],'Cancelling costs the full price. Pick the 3 Economy Double Rooms.'),
+ S('nomads','choj','h','Nomads Hostel',5017,'8.5 (89) · dorm','nomads-hostel-kasol1',['Free cancel'],'Price may need a Booking.com sign-in. Ages 18 to 40.'),
+ S('formosah','choj','a','Formosa art hostel',4075,'5.0 (3) · dorm bunks','1672311068707578015',['Free cancel']),
+ S('formosav','choj','a','Formosa villa, whole house',6240,'No reviews yet · 5 bedrooms','1446877724172720175',['Free cancel']),
+ S('pedge','choj','r','Parvati’s Edge',11160,'3 king rooms','parvatis-edge',['Free cancel']),
+ S('goons','choj','r','Giggling Goons Cabins',11907,'9.0 (18) · 3 rooms','giggling-goons'),
+ S('beinghim','choj','r','Being Himalayan Chojh',15064,'9.9 (11) · 3 double rooms','being-himalayan-chojh-manikaran'),
+ S('amigos','kasol','h','AmigosIndia Kasol',5626,'9.3 (3)','amigosindia-kasol-kasol'),
+ S('parvati','kasol','h','Parvati’s Lap Villa and Hostel',7254,'9.6 (67) · 5.2 km out','parvatis-lap'),
+ S('grham','kasol','h','Grham Hostel, Katagla',8350,'9.2 (137)','grham-kasol',['Free cancel','Female dorm']),
+ S('gostops','kasol','h','goSTOPS Kasol',8648,'8.6 (78) · central','gostops-kasol',[],'Non-refundable.'),
+ S('zostel','kasol','h','Zostel Kasol, Main Market',14231,'8.7 (29)','zostel-kasol-main-market',['Free cancel','Female dorm']),
+ S('hosteller','kasol','h','The Hosteller Kasol',17801,'8.6 (379)','the-hosteller-kasol',['Free cancel']),
+ S('asia','kasol','r','Hotel Asia Holiday',23959,'9.8 (102) · heated','regal-retreat-jari',['Free cancel','Heated']),
+ S('jari','kasol','a','3-bedroom flat in Jari',3528,'5.0 (6) · before Kasol','1675252968597902905',['Free cancel'],'The listing says no hot water.'),
+
+ S('solitude','tosh','r','Solitude Summit Tosh',3989,'10 (3)','solitute-summit',['Free cancel']),
+ S('thirdeye','tosh','r','Third Eye Tosh',4410,'8.4 (43)','third-eye-tosh',['Free cancel','Our pick']),
+ S('ashrum','tosh','r','L’Ashrum Cafe and Inn',5072,'7.6 (15)','ashrum-cafe-amp-inn',['Free cancel']),
+ S('mview','tosh','r','Mountain View Guesthouse',6863,'9.0 (2)','mountain-view-guesthouses-amp-cafe'),
+ S('shiva','tosh','r','Shiva Mountain Guest House',7115,'8.8 (94)','shiva-mountain-guest-house-amp-cafe',['Free cancel']),
+ S('whoopt','tosh','h','Whoopers Hostel Tosh',7140,'9.0 (254)','whoopers-hostel-tosh'),
+ S('hotel19','tosh','r','Hotel 19 Tosh',7371,'8.0 (14)','19-tosh-kullu'),
+ S('blueh','tosh','r','Blue Heaven Tosh',8883,'8.3 (3)','blue-heaven-tosh',['Free cancel']),
+ S('sukoon','tosh','r','Sukoon Retreat Guesthouse',9684,'7.9 (16)','sukoon-retreat-guesthouse',['Free cancel']),
+ S('yamuna','tosh','r','Yamuna Guest House',9765,'9.5 (24)','yamuna-guest-house-tosh'),
+ S('hillice','tosh','r','Hill Ice Guesthouse',11025,'8.5 (4)','hill-ice-guesthouse',['Free cancel']),
+ S('cafekush','tosh','r','Cafekush Tosh',13950,'9.1 (82)','cafe-kush-tosh'),
+
+ S('hostelgia','manali','h','La Hostelgia',3856,'9.0 (67)','la-hostelgia',['Free cancel','Our pick','Female dorm'],'Cash only.'),
+ S('geeta','manali','a','Geeta Villas, 3 bedrooms',4500,'4.71 (58) · kitchen','880853091163289225',['Free cancel']),
+ S('orchards','manali','h','Orchards House',4631,'9.2 (380)','orchards-house',['Free cancel']),
+ S('joeys','manali','h','Joeys Hostel',4818,'9.1 (320)','joeys-hostel-manali',['Free cancel']),
+ S('firefly','manali','h','Firefly Hostel',5646,'9.4 (107)','firefly-hostel',['Free cancel']),
+ S('bros','manali','h','Bros Hostel',5737,'9.0 (28)','great-hadimba-guest-house-manali1',['Free cancel']),
+ S('tiny','manali','h','Tiny Spot Hostel',5878,'9.2 (153)','tiny-spot-hostel-manali1',['Free cancel']),
+ S('desire','manali','h','The Desire Manali',6509,'8.6 (87)','the-desire-manali',['Free cancel']),
+ S('safar','manali','h','Safar Hostel',6948,'9.5 (67)','penguin-hut-homestay',['Free cancel']),
+ S('hostm','manali','h','The Hosteller Old Manali',7087,'8.8 (258)','manu-palace-manali',['Free cancel']),
+ S('drifters','manali','r','Drifters Inn',10927,'9.2 (221)','drifters-inn-the-hidden-tribe',['Free cancel']),
+ S('sparsh','manali','r','Sparsh Resort',12429,'8.6 (100)','sparsh-resort',['Free cancel']),
+
+ S('mahabodhi','kalpa','r','Mahabodhi Homestay',4617,'9.9 (7)','mahabudha-homstay',['Free cancel','Our pick']),
+ S('homgarang','kalpa','r','The Homgarang Abode',4879,'6.5 (2)','the-homgarang-abode',['Free cancel']),
+ S('titri','kalpa','r','Titri Khona Homestay',5450,'9.0 (1)','titri-khona-homestay-kalpa',['Free cancel']),
+ S('pangta','kalpa','r','Pangta Homestay',5460,'7.8 (4)','pangta-homestay',['Free cancel']),
+ S('alavya','kalpa','r','Alavya Homestay',6076,'9.9 (7)','alavyahomestay',['Free cancel']),
+ S('bhagwati','kalpa','r','Maa Bhagwati Home Stay',7911,'6.7 (26)','maa-bhagwati-home-stay',['Free cancel']),
+ S('buro','kalpa','r','Hotel Buro The Gate',8928,'8.8 (28)','buro-the-gate-dakho-kalpa',['Free cancel']),
+ S('snowlotus','kalpa','r','Snow Lotus Kalpa',11834,'9.0 (1)','snow-lotus-kalpa',['Free cancel']),
+ S('heybaby','sangla','r','Hey Baby Home Stay',6003,'8.1 (15)','hey-baby-home-stay',['Free cancel']),
+ S('toshim','sangla','r','Toshim Homestay',13466,'9.4 (17)','toshim-homestay-sangla12',['Free cancel'])
+];
+var AREAS={kasol:'Kasol',choj:'Choj',tosh:'Tosh',manali:'Old Manali',kalpa:'Kalpa',sangla:'Sangla'};
+var MONTH=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function rbDate(d){var a=d.split('-');return a[2]+'-'+MONTH[a[1]-1]+'-'+a[0]}
+function rb(from,fid,to,tid){return function(d){return 'https://www.redbus.in/bus-tickets/'+from.toLowerCase()+'-to-'+to.toLowerCase()+'?fromCityId='+fid+'&fromCityName='+from+'&toCityId='+tid+'&toCityName='+to+'&onward='+rbDate(d)+'&doj='+rbDate(d)}}
+function fixed(u){return function(){return u}}
+var toK=rb('Delhi',733,'Kasol',197688), fromK=rb('Kasol',197688,'Delhi',733), fromM=rb('Manali',757,'Delhi',733), toM=rb('Delhi',733,'Manali',757);
+var peoUrl=fixed('https://www.redbus.in/bus-tickets/delhi-to-reckong-peo-himachal-pradesh');
+var TEMPO='https://www.trivenicabs.in/tempo-traveller/delhi-to-shimla-manali-kullu-kasol';
+var O=function(id,n,time,hrs,pp,g,tags,link){return {id:id,n:n,time:time,hrs:hrs,pp:pp,g:g,tags:tags,link:link}};
+var TRAVEL={
+ kasol:{
+  out:[O('malanat','Malana Travels Volvo','21:30',9.2,1999,0,['Rated 4.6','Fastest'],toK),O('laxmi','Laxmi Holidays Volvo','20:30',11.2,2015,0,['Rated 4.6'],toK),O('ksapha','KSAPHA Travels','19:30',11.1,1557,0,['Cheapest','Rated 4.8'],toK),O('vishal','Vishal Travels','20:50',10.5,1718,0,['Rated 4.6'],toK),O('flix','FlixBus','20:10',11.3,3047,0,['Rated 4.7'],toK),O('train','Train to Chandigarh, then night bus','19:00',12,2300,0,['Estimate'],fixed('https://www.irctc.co.in/nget/train-search')),O('tempo','12-seater tempo traveller','21:00',11,0,15000,['Estimate, half of a return quote'],fixed(TEMPO))],
+  back:[O('laxmi20','Laxmi Holidays, evening','20:00',10.3,1163,0,['Rated 4.4'],fromK),O('ksapha','KSAPHA Travels','20:45',10.3,1234,0,['Rated 4.7'],fromK),O('laxmi21','Laxmi Holidays, night','21:30',10,1351,0,['Rated 4.4'],fromK),O('flix','FlixBus','20:45',10.6,2380,0,['Rated 4.7'],fromK),O('zing','zingbus day bus','08:30',12.1,3299,0,['Day bus','Rated 4.5'],fromK),O('deltin','Deltin day bus','11:30',11,2600,0,['Day bus','Rated 2.9'],fromK),O('tempo','12-seater tempo traveller','20:00',11,0,15000,['Estimate, half of a return quote'],fixed(TEMPO))]},
+ manali:{
+  out:[O('hrtcm','Himachal government Volvo','19:00',14,1700,0,['Estimate'],toM),O('pvtm','Private Volvo semi-sleeper','21:00',13,2000,0,['Estimate'],toM),O('tempo','12-seater tempo traveller','20:00',14,0,19000,['Estimate, half of a return quote'],fixed(TEMPO))],
+  back:[O('laxmim','Laxmi Holidays Volvo','22:30',9.5,2000,0,['Rated 4.7'],fromM),O('bedi','Bedi Travels Volvo','21:15',10.3,2249,0,['Rated 4.9'],fromM),O('himh','Himalayan Holidays','17:30',11.5,924,0,['Cheapest','Rated 3.8'],fromM),O('hptdc','Himachal Tourism Volvo','18:00',12,1600,0,['Government run'],fromM),O('tempo','12-seater tempo traveller','20:00',14,0,19000,['Estimate, half of a return quote'],fixed(TEMPO))]},
+ kalpa:{
+  out:[O('hrtck','Government bus to Reckong Peo','20:10',18,1140,0,['Listed fare','Confirm the time'],peoUrl),O('shimla','Volvo to Shimla, then local bus','21:00',19,2600,0,['Estimate','One change'],toM),O('tempo','12-seater tempo traveller','20:00',17,0,22000,['Estimate'],fixed(TEMPO))],
+  back:[O('hrtckb','Government bus from Reckong Peo','16:00',18,1140,0,['Estimate','Confirm the time'],peoUrl),O('shimlab','Local bus to Shimla, then Volvo','08:00',20,2600,0,['Estimate'],peoUrl),O('tempo','12-seater tempo traveller','18:00',17,0,22000,['Estimate'],fixed(TEMPO))]}
+};
+/* hours and group price to move between places you sleep */
+var MOVES={'kasol-tosh':[1.5,1300],'kasol-manali':[3,5400],'manali-tosh':[4.5,6700],'kalpa-sangla':[2.5,3500],'kalpa-kasol':[11,14000],'kalpa-manali':[12,16000],'kalpa-tosh':[12.5,15300],'kasol-sangla':[12,15500],'manali-sangla':[13,17000],'sangla-tosh':[13.5,16800]};
+var LISTS=[
+ ['Before we leave',[['c_id','Original photo ID for all six'],['c_leave','Leave sorted for the morning we get back'],['c_weather','Check snow and road news the day before'],['c_heat','Ask the stay about hot water and heating'],['c_pay','Ask the stay whether it takes UPI or cards'],['c_cash','Withdraw cash'],['c_home','Send the plan to family'],['c_maps','Download offline maps and tickets']]],
+ ['Pack',[['k_thermal','Thermals, two sets'],['k_jacket','Warm jacket and waterproof layer'],['k_shoes','Shoes with grip'],['k_gloves','Gloves, cap and warm socks'],['k_meds','Medicines and motion sickness tablets'],['k_power','Power bank and charger'],['k_skin','Sunscreen and lip balm'],['k_torch','Torch and water bottle']]]
+];
+
+/* ---------- helpers ---------- */
+var SITE='https://cooldudeayush.github.io/trip-planner/';
 var $=function(id){return document.getElementById(id)};
 var inr=function(n){return '₹'+Math.round(n).toLocaleString('en-IN')};
-var mapLink=function(q){return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q)};
-
-/* ---------- data ---------- */
-var PLACES=[
- {id:'choj',day:23,n:'Choj village',h:1.5,on:1,d:'Quiet village across the Parvati from Kasol, reached on foot over a footbridge.'},
- {id:'manikaran',day:23,n:'Manikaran',h:3,on:1,alt:1760,d:'6 km from Kasol.'},
- {id:'chalal',day:23,n:'Chalal walk',h:2,on:1,d:'An easy riverside walk of about 30 minutes to a quiet village with cafés.'},
- {id:'tosh',day:24,n:'Tosh',h:7,on:1,alt:2400,d:'Above Barshaini and your best snow chance. The road can close after snow.'},
- {id:'kalga',day:24,n:'Kalga or Pulga',h:2,on:0,d:'A 20 to 40 minute uphill walk from Barshaini. Fits on the Tosh day.'},
- {id:'malana',day:24,n:'Malana',h:6,on:0,alt:2650,d:'Day visit only, with an uphill walk of 1 to 1.5 hours. Pick this instead of Tosh, not with it.'},
- {id:'grahan',day:24,n:'Grahan village trek',h:8,on:0,alt:2350,d:'About 8 to 12 km each way through forest. A very long day, only if the trail is open. Take a local guide.'},
- {id:'rasol',day:24,n:'Rasol trek',h:7,on:0,alt:2200,d:'A forest climb above Chalal, about 5 hours or more. Snow or ice can make it unsafe.'},
- {id:'naggar',day:24,n:'Naggar day trip',h:6,on:0,alt:1760,d:'About 2 hours each way from Kasol.'},
- {id:'manali',day:24,n:'Manali day trip',h:9,on:0,alt:2050,d:'About 2¼ hours each way, so only a few hours in town. Christmas Eve traffic can be heavy.'},
- {id:'market',day:25,n:'Kasol market and river',h:2,on:1,d:'Last morning: cafés, shopping and the riverbank before the bus.'}
-];
-INFO.choj={q:'Choj bridge Kasol',a:'Choj, near Kasol 175105',r:'',k:'A calmer side of Kasol, with guesthouses and cafés among the trees.',b:'Quiet evenings and valley views away from the market.'};
-INFO.grahan={q:'Grahan village Kasol',a:'Above Kasol, Parvati Valley',r:'',k:'A remote village reached only on foot.',b:'Forest trail and snow views, if the path is open.'};
-INFO.rasol={q:'Rasol village Kasol',a:'Above Chalal, Parvati Valley',r:'',k:'A small hill village on a forest trail.',b:'Wide views over the Parvati valley.'};
-INFO.manali={q:'Mall Road Manali',a:'Manali 175131',r:'',k:'Old Manali cafés, Mall Road market and Hadimba temple.',b:'Mall Road on Christmas Eve.',cap:INFO.mall.cap,by:INFO.mall.by,lic:INFO.mall.lic,src:INFO.mall.src,img:'mall'};
-['manikaran','chalal','tosh','kalga','malana','naggar','market'].forEach(function(k){INFO[k].img=k});
-
-var OUT_URL='https://www.redbus.in/bus-tickets/delhi-to-kasol?fromCityId=733&fromCityName=Delhi&toCityId=197688&toCityName=Kasol&onward=22-Dec-2026&doj=22-Dec-2026';
-var BACK_URL='https://www.redbus.in/bus-tickets/kasol-to-delhi?fromCityId=197688&fromCityName=Kasol&toCityId=733&toCityName=Delhi&onward=25-Dec-2026&doj=25-Dec-2026';
-var PV='https://discoverwithdheeraj.com/parvati-valley-detailed-travel-guide/';
-var TREK='https://travelcoffee.in/places-to-visit/grahan-village';
-/* pp = per person, g = for the whole group */
-var LEGS={
- out:{title:'Delhi to Kasol',sub:'Night of the 22nd, about 500 km',opts:[
-  {id:'malanat',n:'Malana Travels Volvo',t:'21:30 to 06:40',pp:1999,tags:['Rated 4.6','Fastest bus'],link:OUT_URL},
-  {id:'laxmi',n:'Laxmi Holidays Volvo',t:'20:30 to 07:40',pp:2015,tags:['Rated 4.6','Free date change'],link:OUT_URL},
-  {id:'ksapha',n:'KSAPHA Travels',t:'19:30 to 06:35',pp:1557,tags:['Cheapest','Rated 4.8'],link:OUT_URL},
-  {id:'vishal',n:'Vishal Travels',t:'20:50 to 07:20',pp:1718,tags:['Rated 4.6'],link:OUT_URL},
-  {id:'appeal',n:'Holiday Appeal Volvo',t:'22:00 to 08:00',pp:2699,tags:['Rated 4.5'],link:OUT_URL},
-  {id:'flix',n:'FlixBus',t:'20:10 to 07:25',pp:3047,tags:['Rated 4.7'],link:OUT_URL},
-  {id:'train',n:'Train to Chandigarh, then night bus',t:'Evening train, 00:50 bus, reach 07:00',pp:2300,tags:['Estimate','Change at Chandigarh'],warnTags:1,link:'https://www.irctc.co.in/nget/train-search',link2:['Chandigarh to Kasol bus','https://www.redbus.in/bus-tickets/chandigarh-to-kasol?fromCityId=833&fromCityName=Chandigarh&toCityId=197688&toCityName=Kasol&onward=23-Dec-2026&doj=23-Dec-2026']},
-  {id:'flight',n:'Flight to Bhuntar on the 23rd, then taxi',t:'08:00 to 11:10, Kasol about noon',pp:16000,tags:['Estimate','Weather cancellations possible'],warnTags:1,link:'https://www.allianceair.in/'},
-  {id:'tempo',n:'12-seater tempo traveller, both ways',t:'Your own pickup time',g:30000,tags:['Operator quotes ₹27,000 to ₹36,000','Covers the return too'],link:'https://www.trivenicabs.in/tempo-traveller/delhi-to-shimla-manali-kullu-kasol'}
- ]},
- back:{title:'Kasol to Delhi on the 25th',sub:'Your choice here decides when you reach home',opts:[
-  {id:'laxmi20',n:'Laxmi Holidays, 8 pm',t:'20:00 to 06:20',pp:1163,tags:['Home on the 26th morning','Rated 4.4','Free date change'],link:BACK_URL},
-  {id:'vishal',n:'Vishal Travels',t:'20:15 to 06:45',pp:1187,tags:['Home on the 26th morning','Rated 4.2'],link:BACK_URL},
-  {id:'ksapha',n:'KSAPHA Travels',t:'20:45 to 07:05',pp:1234,tags:['Home on the 26th morning','Rated 4.7'],link:BACK_URL},
-  {id:'laxmi21',n:'Laxmi Holidays, 9:30 pm',t:'21:30 to 07:30',pp:1351,tags:['Home on the 26th morning','Rated 4.4'],link:BACK_URL},
-  {id:'flix',n:'FlixBus',t:'20:45 to 07:20',pp:2380,tags:['Home on the 26th morning','Rated 4.7'],link:BACK_URL},
-  {id:'zingam',n:'zingbus day bus',t:'08:30 to 20:35',pp:3299,tags:['Home on the 25th night','Rated 4.5'],link:BACK_URL,day:1},
-  {id:'deltin',n:'Deltin day bus',t:'11:31 to 22:30',pp:2600,tags:['Home on the 25th night','Rated 2.9'],link:BACK_URL,day:1}
- ]},
- mani:{title:'Manikaran and back',place:['manikaran'],opts:[
-  {id:'shared',n:'Shared taxi',t:'15 to 20 minutes each way',pp:100,tags:['₹40 to ₹60 a seat each way'],link:PV},
-  {id:'private',n:'Private taxis',t:'Waits for you',g:800,tags:['Estimate'],link:PV}
- ]},
- tosh:{title:'Tosh and back',place:['tosh','kalga'],opts:[
-  {id:'shared',n:'Shared taxis',t:'To Barshaini, then on to Tosh',pp:400,tags:['₹300 to ₹500 return'],link:PV},
-  {id:'bus',n:'Bus to Barshaini, shared ride up',t:'Few buses; last one back about 16:00',pp:240,tags:['Cheapest'],link:PV},
-  {id:'private',n:'Two private cars',t:'Leave when you like',g:3700,tags:['Estimate'],link:PV}
- ]},
- malana:{title:'Malana and back',place:['malana'],opts:[
-  {id:'suv',n:'Private taxi from Kasol',t:'About 1¼ hours each way, then walk',g:2250,tags:['Estimate'],link:PV},
-  {id:'jari',n:'Bus to Jari, then two taxis',t:'Slower',g:2160,tags:['Jari taxi about ₹900 a car'],link:PV}
- ]},
- grahan:{title:'Grahan trek',place:['grahan'],opts:[
-  {id:'guide',n:'With a local guide',t:'Full day on foot',g:2000,tags:['Estimate','Recommended in winter'],link:TREK},
-  {id:'self',n:'On our own',t:'Full day on foot',pp:0,tags:['Not advised in snow'],warnTags:1,link:TREK}
- ]},
- rasol:{title:'Rasol trek',place:['rasol'],opts:[
-  {id:'guide',n:'With a local guide',t:'Full day on foot',g:2000,tags:['Estimate','Recommended in winter'],link:PV},
-  {id:'self',n:'On our own',t:'Full day on foot',pp:0,tags:['Not advised in snow'],warnTags:1,link:PV}
- ]},
- naggar:{title:'Naggar day trip',place:['naggar'],opts:[
-  {id:'cab',n:'One Innova, there and back',t:'About 2 hours each way',g:5000,tags:['Estimate'],link:'https://www.trivenicabs.in/one-way-cab/kasol-to-manali'}
- ]},
- manali:{title:'Manali day trip',place:['manali'],opts:[
-  {id:'cab',n:'One Innova, there and back',t:'About 2¼ hours each way',g:7500,tags:['Estimate from ₹5,400 one way'],link:'https://www.trivenicabs.in/one-way-cab/kasol-to-manali'},
-  {id:'bus',n:'Direct bus both ways',t:'About 4½ hours each way, not practical in a day',pp:460,tags:['₹230 each way'],warnTags:1,link:'https://www.redbus.in/bus-tickets/kasol-to-manali'}
- ]}
-};
-/* Stays: total for six for 2 nights (23 to 25), taxes included. k: h hostel, r hotel or homestay, a Airbnb */
-var S=function(id,n,k,total,info,ref,tags,warn){return {id:id,n:n,k:k,total:total,info:info,ref:ref,tags:tags||[],warn:warn}};
-var STAYS=[
- S('brahma','House of Brahma','r',13503,'9.3 (44) · 3 double rooms · 1.2 km','wonder-hill.html',['Choj','Our pick','Pay at property'],'Cancelling costs the full price. Pick the 3 Economy Double Rooms.'),
- S('nomads','Nomads Hostel','h',10034,'8.5 (89) · dorm · 1.3 km','nomads-hostel-kasol1.html',['Choj','Free cancel'],'Price may need a Booking.com sign-in. Ages 18 to 40.'),
- S('formosah','Formosa art hostel','a',8149,'5.0 (3) · dorm bunks · 4 bathrooms','1672311068707578015',['Choj','Free cancel']),
- S('formosav','Formosa villa, whole house','a',12480,'No reviews yet · 5 bedrooms · 5 bathrooms','1446877724172720175',['Choj','Free cancel'],'No guest reviews yet. Ask about hot water and heating.'),
- S('pedge','Parvati’s Edge','r',22320,'No rating yet · 3 king rooms','parvatis-edge.html',['Choj','Free cancel']),
- S('goons','Giggling Goons Cabins','r',23814,'9.0 (18) · 3 rooms','giggling-goons.html',['Choj']),
- S('beinghim','Being Himalayan Chojh','r',30128,'9.9 (11) · 3 double rooms','being-himalayan-chojh-manikaran.html',['Choj']),
- S('manmauji','Man Mauji Villa','r',53912,'5.5 (2)','man-mauji-villa.html',['Choj','Free cancel'],'Low rating from very few reviews.'),
- S('hom','HOM, House of MannMauji','r',68688,'8.1 (56) · riverside','h-o-m-house-of-mannmauji.html',['Choj','Free cancel']),
- S('amigos','AmigosIndia Kasol','h',11252,'9.3 (3) · 2.6 km','amigosindia-kasol-kasol.html'),
- S('parvati','Parvati’s Lap Villa and Hostel','h',14508,'9.6 (67) · 5.2 km','parvatis-lap.html'),
- S('grham','Grham Hostel, Katagla','h',16699,'9.2 (137) · 2.7 km','grham-kasol.html',['Free cancel','Female dorm']),
- S('gostops','goSTOPS Kasol','h',17295,'8.6 (78) · 200 m from centre','gostops-kasol.html',[],'Non-refundable. Check-in 1 pm.'),
- S('wabi','Wabi Sabi Hostel','h',22465,'8.4 (52) · 1.1 km','wabi-sabi-hostel-kasol.html',['Free cancel']),
- S('odin','Odin Hostel','h',23835,'8.0 (120) · 150 m','odin-hostel-kasol-kasol2.html'),
- S('gostopsp','goSTOPS Kasol Plus','h',26127,'8.1 (33) · 3.4 km','gostops-plus-kasol-suma-ropa.html',['Free cancel']),
- S('zostel','Zostel Kasol, Main Market','h',28462,'8.7 (29) · 300 m','zostel-kasol-main-market.html',['Free cancel','Female dorm']),
- S('hostellerpv','The Hosteller, Parvati Valley','h',35258,'8.2 (491) · 350 m','the-hosteller-kasol-parvati-valley.html',['Free cancel']),
- S('hosteller','The Hosteller Kasol','h',35601,'8.6 (379) · 450 m','the-hosteller-kasol.html',['Free cancel']),
- S('trippy','Trippy Tribe Riverside','h',39378,'8.7 (78) · 1.5 km','the-trippy-tribe-kasol.html',['Free cancel']),
- S('traverse','Traverse Hostel','h',45143,'8.6 (46) · 3.5 km','traverse-hostel-kasol.html',['Free cancel']),
- S('whoopers','Whoopers Boutique','h',46449,'8.1 (367) · 150 m','whoopers-kasol-2-0.html',['Free cancel']),
- S('kabila','Kabila Camp','r',34652,'9.3 (24) · tents or rooms · 3 km','kabila-camps.html',['Free cancel','Breakfast']),
- S('pinewood','The Royal Pinewood','r',35146,'9.1 (20) · 350 m','the-royal-pinewood.html',['Free cancel']),
- S('ananta','Dhi Ananta Homestay, pure veg','r',47360,'9.2 (29) · 350 m','dhi-ananta-kasol.html'),
- S('asia','Hotel Asia Holiday','r',47918,'9.8 (102) · heated · 300 m','regal-retreat-jari.html',['Free cancel','Heated']),
- S('jari','3-bedroom flat in Jari','a',7056,'5.0 (6) · before Kasol, free pickup','1675252968597902905',['Free cancel'],'The listing says no hot water.'),
- S('gargi','Sun View cabin, Gargi village','a',7232,'4.86 (145) · shared bathroom','20273278',[],'Two-hour uphill hike from Manikaran. Not practical for this trip.'),
- S('apt6','6-bedroom apartment, Bradha','a',35200,'5.0 (9) · 4 bathrooms','1613536960625306072')
-];
-var BOOK=[['book_out','Book the trip from Delhi','out'],['book_back','Book the return to Delhi','back'],['book_stay','Book the stay','stay']];
-var LISTS=[
- ['Before we leave',[['c_old','Change anything already booked for the old dates'],['c_id','Original photo ID for all six'],['c_leave','Leave sorted for the morning we get back'],['c_weather','Check snow and road news on the 21st'],['c_heat','Ask the stay about hot water and heating'],['c_pay','Ask the stay whether it takes UPI or cards'],['c_cash','Withdraw cash'],['c_home','Send the plan to family'],['c_maps','Download offline maps and tickets']]],
- ['Pack',[['k_thermal','Thermals, two sets'],['k_jacket','Warm jacket and waterproof layer'],['k_shoes','Shoes with grip'],['k_gloves','Gloves, cap and warm socks'],['k_meds','Regular medicines and motion sickness tablets'],['k_power','Power bank and charger'],['k_skin','Sunscreen and lip balm'],['k_torch','Small torch and water bottle']]]
-];
-
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function byId(list,id){for(var i=0;i<list.length;i++)if(list[i].id===id)return list[i];return null}
+function pad(n){return (n<10?'0':'')+n}
+function toMin(t){return Number(t.slice(0,2))*60+Number(t.slice(3))}
+function fromMin(m){m=((Math.round(m)%1440)+1440)%1440;return pad(Math.floor(m/60))+':'+pad(m%60)}
+function dObj(d){var a=d.split('-');return new Date(Date.UTC(a[0],a[1]-1,a[2]))}
+function iso(o){return o.toISOString().slice(0,10)}
+function addDays(d,n){var o=dObj(d);o.setUTCDate(o.getUTCDate()+n);return iso(o)}
+function dayName(d){var o=dObj(d);return ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][o.getUTCDay()]+' '+o.getUTCDate()+' '+MONTH[o.getUTCMonth()]}
+function hrs(h){var m=Math.round(h*60);return m<60?m+' min':Math.floor(m/60)+' h'+(m%60?' '+(m%60)+' min':'')}
+var isDate=function(x){return /^\d{4}-\d\d-\d\d$/.test(x)&&!isNaN(dObj(x))};
+var isTime=function(x){return /^([01]\d|2[0-3]):[0-5]\d$/.test(x)};
 
 /* ---------- state ---------- */
-var SITE='https://cooldudeayush.github.io/trip-planner/';
-var DEF={food:750,buffer:1000,t_out:'malanat',t_back:'laxmi20',t_mani:'shared',t_tosh:'shared',t_malana:'suv',t_grahan:'guide',t_rasol:'guide',t_naggar:'cab',t_manali:'cab',s_stay:'brahma'};
-PLACES.forEach(function(p){DEF['p_'+p.id]=!!p.on});
-var KEY='kasol-plan-v2', local={};
-try{local=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
-var st=Object.assign({},DEF,local);
-var ui={view:'trip',day:'all',place:'all',travel:'out',stay:'all',sort:'pick',q:'',knowOpen:false};
+var KEY='trip-plan-v3';
+function preset(base){
+ var b=BASES[base];
+ var s={base:base,leaveDate:'2026-12-22',out:b.out,leaveTime:'',backDate:'2026-12-25',back:b.back,backTime:'',stays:{},items:[],buf:30,food:750,spare:1000,ck:{}};
+ s.leaveTime=byId(TRAVEL[base].out,b.out).time;s.backTime=byId(TRAVEL[base].back,b.back).time;
+ if(base==='kalpa'){s.backDate='2026-12-27'}
+ var items={kasol:[['choj','2026-12-23','17:00'],['manikaran','2026-12-23','09:30'],['chalal','2026-12-23','14:00'],['tosh','2026-12-24','09:00'],['market','2026-12-25','11:00']],
+  manali:[['oldmanali','2026-12-23','15:30'],['solang','2026-12-24','09:00'],['mall','2026-12-24','16:30'],['hadimba','2026-12-25','09:30']],
+  kalpa:[['chini','2026-12-24','09:30'],['suicide','2026-12-24','13:00'],['roghi','2026-12-24','15:00']]};
+ items[base].forEach(function(x,i){var p=byId(PLACES,x[0]);s.items.push({u:i+1,p:x[0],d:x[1],t:toMin(x[2]),h:p.h})});
+ return s;
+}
+function clean(raw){
+ var base=BASES[raw&&raw.base]?raw.base:'kasol',s=preset(base);
+ if(!raw||typeof raw!=='object')return s;
+ if(isDate(raw.leaveDate))s.leaveDate=raw.leaveDate;
+ if(isDate(raw.backDate))s.backDate=raw.backDate;
+ if(isTime(raw.leaveTime))s.leaveTime=raw.leaveTime;
+ if(isTime(raw.backTime))s.backTime=raw.backTime;
+ if(byId(TRAVEL[base].out,raw.out))s.out=raw.out;
+ if(byId(TRAVEL[base].back,raw.back))s.back=raw.back;
+ ['buf','food','spare'].forEach(function(k){var n=Number(raw[k]);if(raw[k]!==undefined&&n>=0&&n<100000)s[k]=n});
+ if(raw.stays&&typeof raw.stays==='object')Object.keys(raw.stays).forEach(function(d){if(isDate(d)&&byId(STAYS,raw.stays[d]))s.stays[d]=raw.stays[d]});
+ if(raw.ck&&typeof raw.ck==='object')Object.keys(raw.ck).forEach(function(k){if(/^[a-z0-9_-]+$/i.test(k))s.ck[k]=!!raw.ck[k]});
+ if(Array.isArray(raw.items))s.items=raw.items.slice(0,60).filter(function(i){return i&&(i.p==='custom'||byId(PLACES,i.p))&&isDate(i.d)}).map(function(i,n){
+  var o={u:n+1,p:i.p,d:i.d,t:Math.max(0,Math.min(1439,Number(i.t)||540)),h:Math.max(0.5,Math.min(14,Number(i.h)||1))};
+  if(i.p==='custom')o.name=String(i.name||'My stop').slice(0,60);
+  return o});
+ return s;
+}
+var stored=null;
+try{stored=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+var st=clean(stored);
+if(!stored){try{var old=JSON.parse(localStorage.getItem('kasol-plan-v2'))||{};Object.keys(old).forEach(function(k){if(k.indexOf('ck_')===0&&old[k])st.ck[k.slice(3)]=true})}catch(e){}}
+var ui={view:'trip',placeBase:'',stayArea:'',sort:'pick',q:'',knowOpen:false,day:'all'};
 
-var docRef=null, ready=false, exists=false, pending={}, busy=false, readOnly=false;
+var docRef=null,ready=false,busy=false,queued=false,readOnly=false;
 function status(t){$('sync').textContent=t}
 function persist(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
-function save(patch,quiet){
- var before=total(), prev={};
- Object.keys(patch).forEach(function(k){prev[k]=k in st?st[k]:false});
- Object.assign(st,patch); persist();
- if(docRef&&!readOnly){Object.assign(pending,patch);flush()}
- render();
- var diff=Math.round(total()-before);
- if(diff&&!quiet)toast(inr(total())+' each, '+(diff>0?'up ':'down ')+inr(Math.abs(diff)),prev);
-}
-function flush(){
- if(!ready||busy||readOnly||!Object.keys(pending).length)return;
- var patch=pending;pending={};busy=true;
- var job=exists?docRef.update(patch):docRef.set(Object.assign({},st));
- job.then(function(){exists=true;busy=false;status('Choices are shared with the group.');flush()},
-  function(){busy=false;readOnly=true;status('Choices are saved on this device only.')});
+function push(){
+ if(!docRef||!ready||readOnly)return;
+ if(busy){queued=true;return}
+ busy=true;
+ docRef.set({plan:JSON.stringify(st)}).then(function(){busy=false;status('This plan is shared with the group.');if(queued){queued=false;push()}},
+  function(){busy=false;readOnly=true;status('This plan is saved on this device only.')});
 }
 function connect(){
  if(!window.claude||!window.claude.use)return;
  window.claude.use('db').then(function(db){
   if(!db)return;
-  docRef=db.doc('trip/kasol');
+  docRef=db.doc('trip/v3');
   docRef.onSnapshot(function(snap){
    if(!snap.exists&&snap.metadata&&snap.metadata.fromCache)return;
-   ready=true;exists=snap.exists;
-   if(snap.exists){
-    var d=snap.data();
-    Object.keys(d).forEach(function(k){
-     if(/^(ck_|p_)/.test(k))st[k]=!!d[k];
-     else if(k==='food'||k==='buffer'){var n=Number(d[k]);if(n>=0)st[k]=n}
-     else if(k in DEF)st[k]=String(d[k]);
-    });
-    Object.assign(st,pending);persist();
-   }
-   if(!readOnly)status('Choices are shared with the group.');
-   render();flush();
-  },function(){status('Choices are saved on this device only.')});
+   ready=true;
+   if(snap.exists&&!busy&&!queued){try{st=clean(JSON.parse(snap.data().plan));persist()}catch(e){}}
+   if(!readOnly)status('This plan is shared with the group.');
+   render();
+  },function(){status('This plan is saved on this device only.')});
  });
+}
+var history_=[];
+function change(fn,note){
+ var before=JSON.stringify(st),was=total();
+ fn();persist();push();render();
+ var diff=Math.round(total()-was);
+ if(note||diff){history_=[before];toast(note||(inr(total())+' each, '+(diff>0?'up ':'down ')+inr(Math.abs(diff))))}
 }
 
 /* ---------- logic ---------- */
-function byId(list,id){for(var i=0;i<list.length;i++)if(list[i].id===id)return list[i];return null}
-function pick(leg){return byId(LEGS[leg].opts,st['t_'+leg])||LEGS[leg].opts[0]}
-function stay(){return byId(STAYS,st.s_stay)||STAYS[0]}
-function inChoj(s){return s.tags.indexOf('Choj')>=0}
-function tempo(){return st.t_out==='tempo'}
-function dayBus(){return !tempo()&&!!pick('back').day}
-function possible(p){return !(p.day===25&&dayBus())}
-function chosen(id){var p=byId(PLACES,id);return !!st['p_'+id]&&possible(p)}
-function legActive(k){var l=LEGS[k];if(!l.place)return true;return l.place.some(chosen)}
-function legOf(id){var k=Object.keys(LEGS);for(var i=0;i<k.length;i++){var l=LEGS[k[i]];if(l.place&&l.place.indexOf(id)>=0)return k[i]}return null}
-function per(o){return o.pp!=null?o.pp:o.g/N}
+function outOpt(){return byId(TRAVEL[st.base].out,st.out)||TRAVEL[st.base].out[0]}
+function backOpt(){return byId(TRAVEL[st.base].back,st.back)||TRAVEL[st.base].back[0]}
+function per(o){return o.pp||o.g/N}
+function arrival(){
+ var m=toMin(st.leaveTime)+Math.round(outOpt().hrs*60);
+ return {d:addDays(st.leaveDate,Math.floor(m/1440)),t:m%1440};
+}
+function valid(){var a=arrival();return st.backDate>a.d||(st.backDate===a.d&&toMin(st.backTime)>a.t+120)}
+function tripDays(){
+ var a=arrival(),out=[],d=a.d;
+ if(!valid())return [a.d];
+ while(d<=st.backDate&&out.length<15){out.push(d);d=addDays(d,1)}
+ return out;
+}
+function nights(){var t=tripDays();return valid()?t.filter(function(d){return d<st.backDate}):[]}
+function stayFor(d){return byId(STAYS,st.stays[d])||byId(STAYS,BASES[st.base].stay)}
+function wakeArea(d){var a=arrival().d;if(d<=a)return st.base;return stayFor(addDays(d,-1)).area}
+function group(a){return a==='choj'?'kasol':a}
+function move(a,b){a=group(a);b=group(b);if(a===b)return null;var k=a<b?a+'-'+b:b+'-'+a;return MOVES[k]||[6,8000]}
+function placeArea(p){return p.ride==='barshaini'?'tosh':p.base}
+function moveOn(d){
+ if(!valid())return null;
+ var from=wakeArea(d),to=d<st.backDate?stayFor(d).area:st.base,m=move(from,to);
+ if(!m)return null;
+ var a=arrival(),first=d===a.d?Math.max(9*60,a.t+60):9*60;
+ var early=st.items.some(function(i){return i.d===d&&i.p!=='custom'&&placeArea(byId(PLACES,i.p))===group(to)});
+ var at=first;
+ if(!early){at=Math.max(first,10*60);st.items.forEach(function(i){if(i.d===d)at=Math.max(at,i.t+Math.round((i.h+2*travelFrom(placeOf(i),from))*60)+st.buf)});at=Math.min(at,22*60)}
+ return {from:from,to:to,hrs:m[0],cost:m[1],early:early,at:at};
+}
+function placeOf(i){return i.p==='custom'?{id:'custom',n:i.name,tr:0,ride:'',cost:0,h:i.h,base:st.base,eve:1}:byId(PLACES,i.p)}
+function travelTo(p,d){
+ if(p.id==='custom')return 0;
+ if(p.id==='choj'&&valid()&&d<st.backDate&&stayFor(d).area==='choj')return 0;
+ var mv=moveOn(d);
+ return travelFrom(p,mv&&mv.early?mv.to:wakeArea(d));
+}
+function travelFrom(p,area){
+ if(p.id==='custom')return 0;
+ if(p.id==='choj'&&area==='choj')return 0;
+ var w=group(area);
+ if(w==='tosh'&&p.ride==='barshaini')return p.id==='tosh'?0:0.5;
+ if(w==='tosh'&&p.base==='kasol')return p.tr+1.5;
+ if(w==='sangla'&&p.ride==='sangla')return p.id==='kamru'?0.2:1;
+ if(w==='sangla'&&p.base==='kalpa')return p.tr+2.5;
+ var home=w==='sangla'?'kalpa':w==='tosh'?'kasol':w;
+ if(home!==p.base){var m=move(w,p.base==='kasol'?'kasol':p.base);return p.tr+(m?m[0]:0)}
+ return p.tr;
+}
+function span(i){var p=placeOf(i),tr=travelTo(p,i.d);return {p:p,tr:tr,start:i.t,end:i.t+Math.round((i.h+2*tr)*60)}}
+function dayWindow(d,eve){
+ var a=arrival(),from=8*60,to=eve?21*60:18*60;
+ if(d===a.d)from=Math.max(from,a.t+60);
+ var mv=moveOn(d);if(mv&&mv.early)from=Math.max(from,mv.at+Math.round(mv.hrs*60)+st.buf);
+ if(d===st.backDate)to=Math.min(to,toMin(st.backTime)-60);
+ return [from,to];
+}
+function findSlot(item,days){
+ var p=placeOf(item);
+ for(var n=0;n<days.length;n++){
+  var d=days[n],w=dayWindow(d,p.eve),len=Math.round((item.h+2*travelTo(p,d))*60);
+  var busyList=st.items.filter(function(o){return o!==item&&o.d===d}).map(span).sort(function(a,b){return a.start-b.start});
+  var t=w[0];
+  for(var k=0;k<busyList.length;k++){if(t+len+st.buf<=busyList[k].start)break;t=Math.max(t,busyList[k].end+st.buf)}
+  if(t+len<=w[1])return {d:d,t:t};
+ }
+ return null;
+}
+function problems(i){
+ var s=span(i),out=[],a=arrival(),days=tripDays();
+ if(days.indexOf(i.d)<0)return ['This date is outside your trip'];
+ if(i.d===a.d&&s.start<a.t+30)out.push('Starts before you arrive');
+ if(i.d===st.backDate&&s.end>toMin(st.backTime)-60)out.push('Ends too close to your bus home');
+ var mv=moveOn(i.d);if(mv&&mv.early&&s.start<mv.at+mv.hrs*60)out.push('Clashes with the move to '+AREAS[mv.to]);
+ st.items.forEach(function(o){if(o!==i&&o.d===i.d){var x=span(o);if(s.start<x.end+st.buf&&x.start<s.end+st.buf&&(i.u>o.u))out.push('Overlaps '+x.p.n+' (with '+st.buf+' min buffer)')}});
+ if(!s.p.eve&&s.end>18*60)out.push('Runs after dark');
+ if(s.end>1440)out.push('Runs past midnight');
+ return out;
+}
+function addPlace(id,date){
+ var p=byId(PLACES,id),u=st.items.reduce(function(m,i){return Math.max(m,i.u)},0)+1;
+ var item={u:u,p:id,d:date||tripDays()[0],t:540,h:p?p.h:2};
+ st.items.push(item);
+ var slot=findSlot(item,date?[date]:tripDays());
+ if(slot){item.d=slot.d;item.t=slot.t}
+ else{var t=tripDays();item.d=date||t[Math.min(1,t.length-1)];item.t=dayWindow(item.d,p&&p.eve)[0]}
+ return !!slot;
+}
+function autoArrange(){
+ var list=st.items.slice().sort(function(a,b){return (placeOf(b).h+2*placeOf(b).tr)-(placeOf(a).h+2*placeOf(a).tr)});
+ var days=tripDays(),failed=0;st.items=[];
+ list.forEach(function(i){
+  st.items.push(i);
+  var slot=findSlot(i,days.indexOf(i.d)>=0?[i.d].concat(days.filter(function(d){return d!==i.d})):days);
+  if(slot){i.d=slot.d;i.t=slot.t}else failed++;
+ });
+ return failed;
+}
+function refit(){
+ var days=tripDays();
+ st.items.filter(function(i){return days.indexOf(i.d)<0}).forEach(function(i){
+  var slot=findSlot(i,days);if(slot){i.d=slot.d;i.t=slot.t}else{i.d=days[days.length-1]}
+ });
+}
+function has(id){return st.items.some(function(i){return i.p===id})}
+function removePlace(id){st.items=st.items.filter(function(i){return i.p!==id})}
 function budget(){
- var rows=[[tempo()?'Tempo traveller, both ways':'Bus or train to Kasol',per(pick('out')),'var(--f-blue)']];
- if(!tempo())rows.push(['Return to Delhi',per(pick('back')),'var(--f-green)']);
- var loc=0;
- Object.keys(LEGS).forEach(function(k){if(LEGS[k].place&&legActive(k))loc+=per(pick(k))});
- rows.push(['Local rides and guides',loc,'var(--f-yellow)']);
- rows.push(['Stay, '+NIGHTS+' nights',stay().total/N,'var(--f-red)']);
- rows.push(['Food, 3 days',st.food*3,'var(--accent)']);
- rows.push(['Spare money',Number(st.buffer),'var(--muted)']);
+ var rows=[['Travel to '+BASES[st.base].n,per(outOpt()),'var(--f-blue)'],['Return to Delhi',per(backOpt()),'var(--f-green)']];
+ var seen={},rides=0,custom=0;
+ st.items.forEach(function(i){var p=placeOf(i);if(!p.ride||!p.cost)return;var key=i.d+p.ride;if(seen[key])return;if(group(wakeArea(i.d))==='tosh'&&p.ride==='barshaini')return;seen[key]=1;rides+=p.cost/N});
+ var moves=0;tripDays().forEach(function(d){var m=moveOn(d);if(m)moves+=m.cost/N});
+ var stays=0;nights().forEach(function(d){stays+=stayFor(d).night/N});
+ rows.push(['Local rides and guides',rides+custom,'var(--f-yellow)']);
+ if(moves)rows.push(['Moving between stays',moves,'#7b5ea7']);
+ rows.push(['Stay, '+nights().length+(nights().length===1?' night':' nights'),stays,'var(--f-red)']);
+ rows.push(['Food, '+tripDays().length+' days',st.food*tripDays().length,'var(--accent)']);
+ rows.push(['Spare money',st.spare,'var(--muted)']);
  return rows;
 }
 function total(){return budget().reduce(function(a,r){return a+r[1]},0)}
-function times(t){var m=t.match(/(\d\d:\d\d) to (\d\d:\d\d)/);return m?[m[1],m[2]]:null}
-function hm(x){var h=Math.floor(x),m=Math.round((x-h)*60);return (h<10?'0':'')+h+':'+(m<10?'0':'')+m}
-function plan(){
- var list=[],o=pick('out'),ot=times(o.t),b=pick('back'),bt=times(b.t),s=stay(),choj=inChoj(s);
- if(o.id!=='flight')list.push({day:22,title:'Leave Delhi',items:[{t:ot?ot[0]:'Night',x:o.n}],load:0,cap:0});
- [23,24,25].forEach(function(d){
-  var items=[],load=0,clock=9,late=false,cap=10;
-  if(d===23){
-   items.push({t:o.id==='flight'?'12:00':(ot?ot[1]:'07:30'),x:'Reach Kasol'+(choj?', walk over the footbridge to '+s.n+' in Choj':', leave bags at '+s.n)});
-   clock=o.id==='flight'?13:9.5;
-  }
-  if(d===25){
-   if(dayBus()){items.push({t:bt[0],x:b.n+' to Delhi, home about '+bt[1]});list.push({day:d,title:'Travel home',items:items,load:0,cap:0});return}
-   var leave=tempo()?17:Number(bt[0].slice(0,2))+Number(bt[0].slice(3))/60;
-   cap=Math.max(0,Math.floor(leave-10));
-   items.push({t:'09:00',x:'Check out of '+s.n+(choj?' and walk back to the road':'')});
-   clock=9.5;
-  }
-  PLACES.forEach(function(p){if(p.day===d&&chosen(p.id)){items.push({t:hm(clock),x:p.n,place:p.id});clock+=p.h;load+=p.h}});
-  if(d<25){if(!load)items.push({t:'',x:'Free day'});items.push({t:'Night',x:s.n})}
-  else{
-   items.push({t:tempo()?'17:00':bt[0],x:(tempo()?'Tempo traveller':b.n)+' to Delhi, reach on the 26th morning'});
-   late=load>cap;
-  }
-  list.push({day:d,title:d===23?'Arrive and settle in':d===24?'Big day out':'Last day and bus home',items:items,load:load,cap:cap,late:late});
+function timeline(){
+ var a=arrival(),b=BASES[st.base],list=[],ok=valid();
+ list.push({d:st.leaveDate,title:'Leave Delhi',rows:[{t:toMin(st.leaveTime),x:outOpt().n+', about '+hrs(outOpt().hrs),kind:'move'}]});
+ tripDays().forEach(function(d){
+  var day=null;list.forEach(function(x){if(x.d===d)day=x});
+  if(!day){day={d:d,title:'',rows:[]};list.push(day)}
+  if(d===a.d){day.rows.push({t:a.t,x:'Reach '+b.n+(ok&&d<st.backDate?', leave bags at '+stayFor(d).n:''),kind:'move'});day.title='Arrive in '+b.n}
+  var mv=moveOn(d);if(mv)day.rows.push({t:mv.at,x:'Move from '+AREAS[mv.from]+' to '+AREAS[mv.to]+', about '+hrs(mv.hrs),kind:'move'});
+  st.items.filter(function(i){return i.d===d}).forEach(function(i){var s=span(i);day.rows.push({t:s.start,end:s.end,x:s.p.n,tr:s.tr,item:i,bad:problems(i),kind:'place'})});
+  if(ok&&d<st.backDate)day.rows.push({t:24*60,x:'Sleep at '+stayFor(d).n+', '+AREAS[stayFor(d).area],kind:'sleep'});
+  if(ok&&d===st.backDate){day.rows.push({t:toMin(st.backTime),x:backOpt().n+' to Delhi, about '+hrs(backOpt().hrs),kind:'move'});if(!day.title)day.title='Head home'}
+  if(!day.title)day.title='Around '+b.n;
  });
+ list.forEach(function(d){d.rows.sort(function(x,y){return x.t-y.t})});
+ list.sort(function(x,y){return x.d<y.d?-1:1});
  return list;
 }
+function homeAt(){var m=toMin(st.backTime)+Math.round(backOpt().hrs*60);return {d:addDays(st.backDate,Math.floor(m/1440)),t:m%1440}}
+function hoursThere(){var a=arrival();return (dObj(st.backDate)-dObj(a.d))/36e5+(toMin(st.backTime)-a.t)/60}
 function warnings(){
  var w=[];
- plan().forEach(function(d){
-  if(d.late)w.push(['b','Plans on '+d.day+' December run past your bus time. Remove a place or pick a later bus.']);
-  else if(d.cap&&d.load>d.cap+1)w.push(['b',d.day+' December is too full: about '+d.load+' hours planned. Remove a place.']);
- });
- if(dayBus())w.push(['w','A day bus on the 25th gets you home that night, but leaves no time for places on the 25th.']);
- else if(!tempo())w.push(['w','This bus reaches Delhi on the morning of the 26th. To be home on the 25th, pick a day bus under Travel.']);
- if(st.t_out==='flight')w.push(['w','Flight price is rough and mountain flights get cancelled in bad weather.']);
- var s=stay(); if(s.warn)w.push(['w',s.n+': '+s.warn]);
- if(inChoj(s))w.push(['w','Choj has no road to the door. Pack light, carry a torch and cross before dark when you can.']);
- if(chosen('tosh'))w.push(['w','Tosh road can close after snow. Backup: Manikaran and Chalal.']);
- if(chosen('grahan')||chosen('rasol'))w.push(['w','Winter trails can be snowed in. Ask locally the evening before and start at first light.']);
- if(chosen('naggar'))w.push(['w','Naggar Castle is reported closed for restoration. Check before going.']);
- w.push(['w','Carry cash: mountain ATMs can run short. Mobile data is patchy, so save maps and tickets offline.']);
- w.push(['w','Wear shoes with grip, carry motion sickness tablets, and remember the emergency number 112.']);
+ if(!valid()){w.push(['b','Your return is before you reach '+BASES[st.base].n+'. Pick a later return date or time.']);return w}
+ var bad=st.items.filter(function(i){return problems(i).length}).length;
+ if(bad)w.push(['b',bad+(bad===1?' stop has':' stops have')+' a timing problem. Open the Plan tab, or press Fix timings.']);
+ if(hoursThere()<30)w.push(['b','You get only about '+Math.round(hoursThere())+' hours in '+BASES[st.base].n+'. Add a day or choose a nearer base.']);
+ if(st.base==='kalpa')w.push(['w','Kalpa is 18 to 20 hours each way. Plan at least five days, and expect winter road delays.']);
+ var seen={};
+ st.items.forEach(function(i){var p=placeOf(i);if(p.warn&&!seen[p.id]){seen[p.id]=1;w.push(['w',p.n+': '+p.warn+'.'])}});
+ var s={};nights().forEach(function(d){var x=stayFor(d);if(x.warn&&!s[x.id]){s[x.id]=1;w.push(['w',x.n+': '+x.warn])}if(x.area==='choj'&&!s.choj){s.choj=1;w.push(['w','Choj has no road to the door. Cross the footbridge before dark.'])}});
+ if(st.leaveDate<'2026-12-20'||st.backDate>'2026-12-28')w.push(['w','Prices were seen for late December dates. Other dates will differ.']);
+ w.push(['w','Carry cash, wear shoes with grip, save maps offline, and remember the emergency number 112.']);
  return w;
 }
-function stayLink(s){
- if(s.k==='a')return 'https://www.airbnb.co.in/rooms/'+s.ref+'?adults=6&check_in=2026-12-23&check_out=2026-12-25';
- return 'https://www.booking.com/hotel/in/'+s.ref+'?checkin=2026-12-23&checkout=2026-12-25&group_adults=6&no_rooms=3&group_children=0&selected_currency=INR';
+function stayRuns(){
+ var runs=[];nights().forEach(function(d){var s=stayFor(d),l=runs[runs.length-1];if(l&&l.s===s&&l.to===d)l.to=addDays(d,1);else runs.push({s:s,from:d,to:addDays(d,1)})});
+ return runs;
+}
+function stayLink(s,from,to){
+ if(s.k==='a')return 'https://www.airbnb.co.in/rooms/'+s.ref+'?adults=6&check_in='+from+'&check_out='+to;
+ return 'https://www.booking.com/hotel/in/'+s.ref+'.html?checkin='+from+'&checkout='+to+'&group_adults=6&no_rooms=3&group_children=0&selected_currency=INR';
 }
 function ext(href,label,cls){return '<a class="btn '+(cls||'')+'" href="'+href+'" target="_blank" rel="noopener">'+label+'</a>'}
 function chip(attr,v,label,cur){return '<button class="chip" id="c_'+attr+v+'" data-'+attr+'="'+v+'" aria-pressed="'+(String(cur)===String(v))+'">'+label+'</button>'}
 function diff(a,b){var d=Math.round(a-b);if(!d)return '<span class="diff">Same price</span>';return '<span class="diff '+(d>0?'up':'down')+'">'+(d>0?'+':'−')+inr(Math.abs(d))+' each</span>'}
-function credit(i){return '<a href="'+i.src+'" target="_blank" rel="noopener">'+i.by+', '+i.lic+'</a>'}
+function img(p){return p.img||(IMG[p.id]?p.id:'')}
+function shot(p){var i=img(p);return i?'<img src="img/'+i+'.jpg" alt="'+esc(p.n)+'" loading="lazy">':'<span class="none">No photo yet</span>'}
+function credit(i){var c=IMG[i];return c?'<a href="'+c.src+'" target="_blank" rel="noopener">'+esc(c.by)+', '+c.lic+'</a>':''}
 
-/* ---------- trip ---------- */
+/* ---------- plan view ---------- */
+function options(kind){
+ var cur=kind==='out'?outOpt():backOpt(),date=kind==='out'?st.leaveDate:st.backDate;
+ return '<div class="optlist">'+TRAVEL[st.base][kind].map(function(o){
+  var sel=o===cur;
+  return '<div class="optrow'+(sel?' sel':'')+'"><button id="'+kind+'_'+o.id+'" data-'+kind+'="'+o.id+'" aria-pressed="'+sel+'"><span><b>'+o.n+'</b><span class="small muted">'+o.time+' · about '+hrs(o.hrs)+' · '+o.tags.join(' · ')+'</span></span><span class="price">'+inr(per(o))+'</span></button><a href="'+o.link(date)+'" target="_blank" rel="noopener" aria-label="Book '+o.n+'">Book</a></div>';
+ }).join('')+'</div>';
+}
+function fillWhen(){
+ [['leaveDate'],['leaveTime'],['backDate'],['backTime']].forEach(function(k){var el=$(k[0]);if(document.activeElement!==el)el.value=st[k[0]]});
+}
+function renderPlan(){
+ fillWhen();
+ var a=arrival(),h=homeAt();
+ $('arriveNote').innerHTML='You reach '+BASES[st.base].n+' about <b>'+fromMin(a.t)+', '+dayName(a.d)+'</b>.';
+ $('homeNote').innerHTML=valid()?'You are home about <b>'+fromMin(h.t)+', '+dayName(h.d)+'</b>. That gives about '+Math.round(hoursThere())+' hours there.':'<span style="color:var(--bad)">This return is before you arrive.</span>';
+ $('baseCards').innerHTML=Object.keys(BASES).map(function(k){
+  var b=BASES[k],sel=st.base===k;
+  return '<button class="basecard'+(sel?' sel':'')+'" id="base_'+k+'" data-base="'+k+'" aria-pressed="'+sel+'">'+(IMG[b.img]?'<img src="img/'+b.img+'.jpg" alt="">':'')+'<span class="in"><b>'+b.n+'</b><span>'+b.sub+'</span><span>'+b.hrs+'</span></span></button>';
+ }).join('');
+ $('outOpts').innerHTML=options('out');
+ $('backOpts').innerHTML=options('back');
+ var ns=nights();
+ $('nightList').innerHTML=ns.length?ns.map(function(d){
+  var cur=stayFor(d);
+  var sel=Object.keys(AREAS).map(function(ar){
+   var list=STAYS.filter(function(s){return s.area===ar});
+   var near=list.length&&list[0].base===st.base;
+   return {near:near,html:'<optgroup label="'+AREAS[ar]+(near?'':' (far)')+'">'+list.map(function(s){return '<option value="'+s.id+'"'+(s===cur?' selected':'')+'>'+s.n+' · '+inr(s.night/N)+' each</option>'}).join('')+'</optgroup>'};
+  }).sort(function(x,y){return (y.near?1:0)-(x.near?1:0)}).map(function(x){return x.html}).join('');
+  return '<div class="night"><label for="night_'+d+'"><b>'+dayName(d)+'</b><span class="small muted">'+AREAS[cur.area]+' · '+cur.info+'</span></label><select id="night_'+d+'" data-night="'+d+'">'+sel+'</select>'+ext(stayLink(cur,d,addDays(d,1)),'View')+'</div>';
+ }).join(''):'<p class="muted">No nights yet. Check the dates above.</p>';
+ var bases={};bases[st.base]=1;nights().forEach(function(d){bases[stayFor(d).base]=1});
+ var avail=PLACES.filter(function(p){return bases[p.base]});
+ $('quickAdd').innerHTML=avail.map(function(p){var on=has(p.id);return '<button class="addchip'+(on?' on':'')+'" id="q_'+p.id+'" data-toggle="'+p.id+'" aria-pressed="'+on+'"><b>'+(on?'✓':'+')+'</b> '+p.n+' <span>'+hrs(p.h+2*p.tr)+'</span></button>'}).join('');
+ var days=tripDays();
+ $('timeline').innerHTML=timeline().map(function(d){
+  var trip=days.indexOf(d.d)>=0;
+  return '<div class="card day"><div class="row between"><h3>'+dayName(d.d)+' · '+d.title+'</h3>'+(trip&&valid()?'<span class="small muted">'+(function(k){return k+(k===1?' stop':' stops')})(d.rows.filter(function(r){return r.kind==='place'}).length)+'</span>':'')+'</div><ol class="plan">'+d.rows.map(function(r){
+   if(r.kind!=='place')return '<li class="fixed"><time>'+(r.kind==='sleep'?'Night':fromMin(r.t))+'</time><span>'+esc(r.x)+'</span></li>';
+   var i=r.item,u=i.u;
+   return '<li class="stop'+(r.bad.length?' bad':'')+'"><div class="stophead"><button class="linkish" id="open_'+u+'" '+(i.p==='custom'?'':'data-open="'+i.p+'"')+'>'+esc(r.x)+'</button><span class="small muted">'+fromMin(r.t)+' to '+fromMin(r.end)+(r.tr?' · includes '+hrs(r.tr)+' each way':'')+'</span><button class="del" id="del_'+u+'" data-del="'+u+'" aria-label="Remove '+esc(r.x)+'">×</button></div><div class="edit"><label>Day<select id="day_'+u+'" data-item="'+u+'" data-f="d">'+days.map(function(x){return '<option value="'+x+'"'+(x===i.d?' selected':'')+'>'+dayName(x)+'</option>'}).join('')+'</select></label><label>Start<input type="time" id="time_'+u+'" data-item="'+u+'" data-f="t" value="'+fromMin(i.t)+'"></label><label>Time there<span class="stepper small"><button id="less_'+u+'" data-dur="'+u+'" data-by="-0.5" aria-label="Less time">−</button><output>'+hrs(i.h)+'</output><button id="more_'+u+'" data-dur="'+u+'" data-by="0.5" aria-label="More time">+</button></span></label></div>'+r.bad.map(function(x){return '<p class="issue">'+x+'</p>'}).join('')+'</li>';
+  }).join('')+'</ol>'+(trip&&valid()&&!d.rows.some(function(r){return r.kind==='place'})?'<p class="small muted">Nothing planned yet. Add a place above.</p>':'')+'</div>';
+ }).join('');
+ $('bufVal').textContent=st.buf+' min';
+ $('planTotal').innerHTML='<b class="price">'+inr(total())+'</b> <span class="muted">each · '+inr(total()*N)+' for six</span>';
+ $('planWarn').innerHTML=warnings().filter(function(w){return w[0]==='b'}).map(function(w){return '<div class="note b">'+w[1]+'</div>'}).join('');
+}
+
+/* ---------- trip view ---------- */
 function route(){
- var stops=[['Delhi',216,1],['Kasol',1580,1],['Manikaran',1760,chosen('manikaran'),'manikaran'],['Malana',2650,chosen('malana'),'malana'],['Tosh',2400,chosen('tosh'),'tosh'],['Grahan',2350,chosen('grahan'),'grahan'],['Rasol',2200,chosen('rasol'),'rasol']];
- if(chosen('naggar'))stops.push(['Naggar',1760,1,'naggar']);
- if(chosen('manali'))stops.push(['Manali',2050,1,'manali']);
- stops.push(['Delhi',216,1]);
- var W=860,H=190,x=function(i){return 40+i*(W-80)/(stops.length-1)},y=function(a){return 150-(a/3100)*115};
- var line=stops.map(function(s,i){return s[2]?x(i)+','+y(s[1]):null}).filter(Boolean);
- var svg='<svg class="route" viewBox="0 0 '+W+' '+H+'" width="100%" style="min-width:700px;display:block" aria-label="Route with approximate heights; skipped stops are faded">';
- svg+='<polygon points="'+x(0)+',160 '+line.join(' ')+' '+x(stops.length-1)+',160" style="fill:var(--soft)"/>';
- svg+='<polyline points="'+line.join(' ')+'" style="fill:none;stroke:var(--accent);stroke-width:2.5"/>';
+ var stops=[['Delhi',216]],last='';
+ timeline().forEach(function(d){d.rows.forEach(function(r){if(r.kind!=='place'||r.item.p==='custom')return;var p=placeOf(r.item);if(p.n!==last){stops.push([p.n,p.alt,p.id]);last=p.n}})});
+ stops.splice(1,0,[BASES[st.base].n,BASES[st.base].alt]);
+ stops.push(['Delhi',216]);
+ var W=Math.max(700,stops.length*98),x=function(i){return 46+i*(W-92)/(stops.length-1)},y=function(a){return 150-(a/3600)*120};
+ var line=stops.map(function(s,i){return x(i)+','+y(s[1])});
+ var svg='<svg class="route" viewBox="0 0 '+W+' 190" width="'+W+'" style="display:block;max-width:none" aria-label="Your stops in order with approximate heights"><polygon points="'+x(0)+',160 '+line.join(' ')+' '+x(stops.length-1)+',160" style="fill:var(--soft)"/><polyline points="'+line.join(' ')+'" style="fill:none;stroke:var(--accent);stroke-width:2.5"/>';
  stops.forEach(function(s,i){
-  svg+='<g'+(s[3]?' data-open="'+s[3]+'" tabindex="0" role="button" aria-label="'+s[0]+' details"':'')+' opacity="'+(s[2]?1:.4)+'"><rect x="'+(x(i)-36)+'" y="'+(y(s[1])-28)+'" width="72" height="44" fill="transparent"/><circle cx="'+x(i)+'" cy="'+y(s[1])+'" r="5.5" style="fill:'+(s[2]?'var(--accent)':'var(--surface)')+';stroke:var(--accent);stroke-width:2"/><text x="'+x(i)+'" y="'+(y(s[1])-12)+'" text-anchor="middle">'+s[0]+'</text><text class="alt" x="'+x(i)+'" y="178" text-anchor="middle">'+s[1]+' m</text></g>';
+  var label=s[0].length>14?s[0].slice(0,13)+'…':s[0];
+  svg+='<g'+(s[2]?' data-open="'+s[2]+'" tabindex="0" role="button" aria-label="'+s[0]+'"':'')+'><circle cx="'+x(i)+'" cy="'+y(s[1])+'" r="5.5" style="fill:var(--accent)"/><text x="'+x(i)+'" y="'+(y(s[1])-12-(i%2?0:0))+'" text-anchor="middle">'+label+'</text><text class="alt" x="'+x(i)+'" y="178" text-anchor="middle">'+s[1]+' m</text></g>';
  });
  return svg+'</svg>';
 }
 function renderTrip(){
- var t=total(),home=dayBus()?'25 Dec':'26 Dec';
- $('stats').innerHTML=[[inr(t),'per person'],[inr(t*N),'for all six'],[PLACES.filter(function(p){return chosen(p.id)}).length,'places in the plan'],[home,dayBus()?'home that night':'home in the morning']].map(function(s){return '<div class="card stat"><b>'+s[0]+'</b><span>'+s[1]+'</span></div>'}).join('');
+ var b=BASES[st.base],t=total(),h=homeAt();
+ var hero=$('heroImg');var hi=IMG[b.img]?b.img:'market';if(hero.getAttribute('src')!=='img/'+hi+'.jpg')hero.setAttribute('src','img/'+hi+'.jpg');
+ $('heroCredit').innerHTML='Photo: '+credit(hi);
+ $('heroTitle').textContent=b.n+' trip';
+ $('heroSub').textContent=dayName(st.leaveDate)+' to '+dayName(h.d)+', six of us.';
+ var now=new Date(),today=new Date(Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())),n=Math.round((dObj(st.leaveDate)-today)/864e5);
+ $('countdown').textContent=n>1?n+' days to go':n===1?'We leave tomorrow':n===0?'We leave tonight':iso(today)<=h.d?'On the trip':'Trip done';
+ $('stats').innerHTML=[[inr(t),'per person'],[inr(t*N),'for all six'],[st.items.length,'stops planned'],[nights().length,'nights away']].map(function(s){return '<div class="card stat"><b>'+s[0]+'</b><span>'+s[1]+'</span></div>'}).join('');
  var w=warnings(),bad=w.filter(function(x){return x[0]==='b'}),info=w.filter(function(x){return x[0]!=='b'});
- $('warnings').innerHTML=bad.map(function(x){return '<div class="note b">'+x[1]+'</div>'}).join('')+'<details class="note" id="know"'+(ui.knowOpen?' open':'')+'><summary id="knowSum">'+info.length+' things to know before you go</summary><ul>'+info.map(function(x){return '<li>'+x[1]+'</li>'}).join('')+'</ul></details>';
- var books=[['book_out','Going',pick('out'),'out']];
- if(!tempo())books.push(['book_back','Coming back',pick('back'),'back']);
- books=books.map(function(b){return {id:b[0],kind:b[1],n:b[2].n,info:b[2].t,pp:per(b[2]),link:b[2].link,go:'#travel',leg:b[3]}});
- var s=stay(); books.push({id:'book_stay',kind:'Stay, 23 to 25',n:s.n,info:s.info,pp:s.total/N,link:stayLink(s),go:'#stay'});
- $('booking').innerHTML=books.map(function(b,i){
-  var done=!!st['ck_'+b.id];
-  return '<div class="card book'+(done?' done':'')+'"><div class="row between"><span class="row"><span class="step">'+(done?'✓':i+1)+'</span><span class="small muted">'+b.kind+'</span></span><button class="linkish small" id="ch_'+b.id+'" data-goto="'+(b.leg||'stay')+'">Change</button></div><h3>'+b.n+'</h3><span class="small muted">'+b.info+'</span><div><span class="price">'+inr(b.pp)+'</span> <span class="small muted">each · '+inr(b.pp*N)+' total</span></div><div class="row">'+ext(b.link,'Open booking',done?'':'primary')+'<button class="btn" id="bk_'+b.id+'" data-booked="'+b.id+'" aria-pressed="'+done+'">'+(done?'Booked ✓':'Mark booked')+'</button></div></div>';
+ $('warnings').innerHTML=bad.map(function(x){return '<div class="note b">'+x[1]+'</div>'}).join('')+'<details class="note" id="know"'+(ui.knowOpen?' open':'')+'><summary id="knowSum">'+info.length+' things to know before you go</summary><ul>'+info.map(function(x){return '<li>'+esc(x[1])+'</li>'}).join('')+'</ul></details>';
+ var books=[{id:'out',kind:'Going, '+dayName(st.leaveDate),n:outOpt().n,info:st.leaveTime+' from Delhi',pp:per(outOpt()),link:outOpt().link(st.leaveDate),go:'plan'}];
+ stayRuns().forEach(function(r){books.push({id:'stay-'+r.s.id+'-'+r.from,kind:'Stay, '+dayName(r.from),n:r.s.n,info:AREAS[r.s.area]+' · '+((dObj(r.to)-dObj(r.from))/864e5)+' night(s)',pp:r.s.night*((dObj(r.to)-dObj(r.from))/864e5)/N,link:stayLink(r.s,r.from,r.to),go:'stay'})});
+ books.push({id:'back',kind:'Return, '+dayName(st.backDate),n:backOpt().n,info:st.backTime+' from '+b.n,pp:per(backOpt()),link:backOpt().link(st.backDate),go:'plan'});
+ $('booking').innerHTML=books.map(function(x,i){
+  var done=!!st.ck[x.id];
+  return '<div class="card book'+(done?' done':'')+'"><div class="row between"><span class="row"><span class="step">'+(done?'✓':i+1)+'</span><span class="small muted">'+x.kind+'</span></span><a class="small" href="#'+x.go+'">Change</a></div><h3>'+x.n+'</h3><span class="small muted">'+x.info+'</span><div><span class="price">'+inr(x.pp)+'</span> <span class="small muted">each</span></div><div class="row">'+ext(x.link,'Open booking',done?'':'primary')+'<button class="btn" id="bk_'+x.id+'" data-booked="'+x.id+'" aria-pressed="'+done+'">'+(done?'Booked ✓':'Mark booked')+'</button></div></div>';
  }).join('');
- var days=plan();
- $('dayChips').innerHTML=chip('day','all','All days',ui.day)+days.map(function(d){return chip('day',d.day,d.day+' Dec',ui.day)}).join('');
- $('days').innerHTML=days.filter(function(d){return ui.day==='all'||String(d.day)===String(ui.day)}).map(function(d){
-  var over=d.late||d.load>d.cap+1,word=d.late?'Runs past the bus':over?'Too full':d.load>d.cap?'Tight':d.load>d.cap*.75?'Busy':'Relaxed';
-  var meter=d.cap?'<span class="tag '+(over?'b':d.load>d.cap?'w':'')+'">'+word+' · '+d.load+' of '+d.cap+' h</span>':'';
-  return '<div class="card day" data-d="'+d.day+'"><div class="row between"><h3>'+d.day+' December · '+d.title+'</h3>'+meter+'</div>'+(d.cap?'<div class="bar'+(over?' b':'')+'"><i style="width:'+Math.min(100,d.load/d.cap*100)+'%"></i></div>':'')+'<ol class="tl">'+d.items.map(function(i,n){return '<li><time>'+i.t+'</time><i></i><span>'+(i.place?'<button class="linkish" id="tl_'+i.place+'" data-open="'+i.place+'">'+i.x+'</button>':i.x)+'</span></li>'}).join('')+'</ol></div>';
+ $('days').innerHTML=timeline().map(function(d,n){
+  return '<div class="card day"><h3>'+dayName(d.d)+' · '+d.title+'</h3><ol class="tl">'+d.rows.map(function(r){var u=r.item;return '<li><time>'+(r.kind==='sleep'?'Night':fromMin(r.t))+'</time><i></i><span>'+(u&&u.p!=='custom'?'<button class="linkish" id="tl_'+u.u+'" data-open="'+u.p+'">'+esc(r.x)+'</button>':esc(r.x))+(u?' <span class="small muted">till '+fromMin(r.end)+'</span>':'')+(r.bad&&r.bad.length?' <span class="tag b">Check timing</span>':'')+'</span></li>'}).join('')+'</ol></div>';
  }).join('');
  $('route').innerHTML=route();
  var rows=budget();
- $('budget').innerHTML='<div class="row between" style="margin-bottom:10px"><span class="price">'+inr(t)+'</span><span class="small muted">per person</span></div><div class="stacked">'+rows.map(function(r){return '<i style="width:'+(r[1]/t*100)+'%;background:'+r[2]+'" title="'+r[0]+'"></i>'}).join('')+'</div><ul class="legend">'+rows.map(function(r){return '<li><span class="dot" style="background:'+r[2]+'"></span>'+r[0]+'<b>'+inr(r[1])+'</b></li>'}).join('')+'</ul>';
- ['food','buffer'].forEach(function(k){if(document.activeElement!==$(k))$(k).value=st[k]});
+ $('budget').innerHTML='<div class="row between" style="margin-bottom:10px"><span class="price">'+inr(t)+'</span><span class="small muted">per person</span></div><div class="stacked">'+rows.map(function(r){return '<i style="width:'+(r[1]/t*100)+'%;background:'+r[2]+'"></i>'}).join('')+'</div><ul class="legend">'+rows.map(function(r){return '<li><span class="dot" style="background:'+r[2]+'"></span>'+r[0]+'<b>'+inr(r[1])+'</b></li>'}).join('')+'</ul>';
+ ['food','spare'].forEach(function(k){if(document.activeElement!==$(k))$(k).value=st[k]});
 }
 
-/* ---------- places ---------- */
-function placeCost(p){var k=legOf(p.id);if(!k)return 'Free to reach';var c=per(pick(k));return c?'Ride '+inr(c)+' each':'Free to reach'}
-function switchBtn(p,pre){var on=chosen(p.id),can=possible(p);return '<button class="switch" id="'+pre+p.id+'" data-place="'+p.id+'" aria-pressed="'+on+'" aria-label="'+p.n+' in the plan" '+(can?'':'disabled')+'>'+(!can?'No time':on?'In plan':'Add')+'<i></i></button>'}
-function shot(p){var i=INFO[p.id];return i.img?'<img src="img/'+i.img+'.jpg" alt="'+i.cap+'" loading="lazy">':'<span class="none">No photo yet</span>'}
+/* ---------- places, stays, checklist ---------- */
 function renderPlaces(){
- $('placeChips').innerHTML=chip('place','all','All',ui.place)+chip('place','in','In plan',ui.place)+chip('place',23,'23 Dec',ui.place)+chip('place',24,'24 Dec',ui.place)+chip('place',25,'25 Dec',ui.place);
- var list=PLACES.filter(function(p){return ui.place==='all'||(ui.place==='in'?chosen(p.id):String(p.day)===String(ui.place))});
+ var cur=ui.placeBase||st.base;
+ $('placeChips').innerHTML=Object.keys(BASES).map(function(k){return chip('pbase',k,BASES[k].n,cur)}).join('')+chip('pbase','in','In my plan',cur);
+ var list=PLACES.filter(function(p){return cur==='in'?has(p.id):p.base===cur});
  $('placeList').innerHTML=list.length?'<div class="grid">'+list.map(function(p){
-  var i=INFO[p.id],on=chosen(p.id);
-  return '<article class="card place '+(on?'sel':'off')+'"><div class="shot"><button class="open" id="op_'+p.id+'" data-open="'+p.id+'" aria-label="'+p.n+' details">'+shot(p)+'</button>'+switchBtn(p,'pl_')+(i.img?'<span class="cr">'+credit(i)+'</span>':'')+'</div><div class="body"><h3>'+p.n+'</h3><div class="row"><span class="tag">'+p.day+' Dec</span><span class="tag">About '+p.h+' h</span>'+(p.id==='naggar'?'<span class="tag w">Castle reported closed</span>':'')+'</div><p class="small">'+i.k+'</p><div class="row between"><span class="small muted">'+placeCost(p)+'</span><button class="linkish small" id="dt_'+p.id+'" data-open="'+p.id+'">Details</button></div></div></article>';
- }).join('')+'</div>':'<div class="card muted">Nothing here yet. Choose All and switch a place on.</div>';
+  var on=has(p.id),i=img(p);
+  return '<article class="card place '+(on?'sel':'')+'"><div class="shot"><button class="open" id="op_'+p.id+'" data-open="'+p.id+'" aria-label="'+p.n+' details">'+shot(p)+'</button><button class="switch" id="sw_'+p.id+'" data-toggle="'+p.id+'" aria-pressed="'+on+'" aria-label="'+p.n+' in the plan">'+(on?'In plan':'Add')+'<i></i></button>'+(i?'<span class="cr">'+credit(i)+'</span>':'')+'</div><div class="body"><h3>'+p.n+'</h3><div class="row"><span class="tag">'+hrs(p.h)+' there</span><span class="tag">'+(p.tr?hrs(p.tr)+' each way':'At the base')+'</span>'+(p.warn?'<span class="tag w">'+p.warn+'</span>':'')+'</div><p class="small">'+p.k+'</p><div class="row between"><span class="small muted">'+(p.cost?'Ride about '+inr(p.cost/N)+' each':'Free to reach')+'</span><button class="linkish small" id="dt_'+p.id+'" data-open="'+p.id+'">Details</button></div></div></article>';
+ }).join('')+'</div>':'<div class="card muted">Nothing added yet. Pick a base above and switch places on.</div>';
 }
-
-/* ---------- travel ---------- */
-function renderTravel(){
- $('travelChips').innerHTML=chip('travel','out','To Kasol',ui.travel)+chip('travel','back','Back home',ui.travel)+chip('travel','local','Local rides and treks',ui.travel);
- var keys=ui.travel==='local'?Object.keys(LEGS).filter(function(k){return LEGS[k].place&&legActive(k)}):[ui.travel];
- var html='';
- keys.forEach(function(k){
-  var l=LEGS[k],cur=pick(k);
-  html+='<h3 style="margin:16px 0 4px">'+l.title+'</h3>'+(l.sub?'<p class="muted small" style="margin-bottom:10px">'+l.sub+'</p>':'');
-  if(tempo()&&k==='back'){html+='<div class="card">Covered by the tempo traveller you chose for both ways.</div>';return}
-  html+='<div class="grid">'+l.opts.map(function(o){
-   var sel=cur.id===o.id;
-   return '<div class="card opt'+(sel?' sel':'')+'"><div class="row between"><h3>'+o.n+'</h3></div><span class="small">'+o.t+'</span><div class="row between"><span><span class="price">'+inr(per(o))+'</span> <span class="small muted">each'+(o.g?' · '+inr(o.g)+' group':'')+'</span></span>'+(sel?'':diff(per(o),per(cur)))+'</div><div class="row">'+o.tags.map(function(t){return '<span class="tag'+(o.warnTags?' w':'')+'">'+t+'</span>'}).join('')+'</div><div class="row"><button class="btn'+(sel?' primary':'')+'" id="t_'+k+'_'+o.id+'" data-set="t_'+k+'" data-v="'+o.id+'" aria-pressed="'+sel+'">'+(sel?'Selected ✓':'Choose')+'</button>'+ext(o.link,l.place?'Fare info':'Book')+(o.link2?ext(o.link2[1],o.link2[0]):'')+'</div></div>';
-  }).join('')+'</div>';
- });
- if(!keys.length)html='<div class="card muted">Add a place to see how to get there.</div>';
- if(ui.travel==='local')html+='<div class="card" style="margin-top:16px"><h3>Renting our own vehicle</h3><p class="small" style="margin-top:6px">Not advised for six in winter. Scooters start around ₹700 a day each and you would need three on icy roads. A self-drive 7-seater is ₹6,000 to ₹7,000 a day plus a deposit.</p></div>';
- $('travelList').innerHTML=html;
-}
-
-/* ---------- stay ---------- */
 function rating(s){var m=s.info.match(/^(\d+(?:\.\d+)?) \((\d+)\)/);return m?Number(m[1])+Math.min(Number(m[2]),500)/100000:0}
 function renderStay(){
- $('stayChips').innerHTML=[['all','All'],['choj','Choj'],['fc','Free cancellation'],['h','Hostels'],['r','Hotels and homestays'],['a','Airbnb']].map(function(f){return chip('stay',f[0],f[1],ui.stay)}).join('');
- var q=ui.q.trim().toLowerCase(),cur=stay();
- var list=STAYS.filter(function(s){
-  var ok=ui.stay==='all'||(ui.stay==='choj'?inChoj(s):ui.stay==='fc'?s.tags.indexOf('Free cancel')>=0:s.k===ui.stay);
-  return ok&&(!q||s.n.toLowerCase().indexOf(q)>=0);
- });
- if(ui.sort==='price')list=list.slice().sort(function(a,b){return a.total-b.total});
+ var cur=ui.stayArea||st.base,used={};nights().forEach(function(d){used[stayFor(d).id]=(used[stayFor(d).id]||0)+1});
+ $('stayChips').innerHTML=Object.keys(AREAS).map(function(k){return chip('area',k,AREAS[k],cur)}).join('');
+ var q=ui.q.trim().toLowerCase();
+ var list=STAYS.filter(function(s){return (cur==='kasol'?s.area==='kasol'||s.area==='choj':s.area===cur)&&(!q||s.n.toLowerCase().indexOf(q)>=0)});
+ if(ui.sort==='price')list=list.slice().sort(function(a,b){return a.night-b.night});
  if(ui.sort==='rating')list=list.slice().sort(function(a,b){return rating(b)-rating(a)});
- var head='<p class="small muted" style="margin-bottom:10px">'+list.length+' stays. Your pick: '+cur.n+'.</p>';
- var note=ui.stay==='choj'?'<div class="note" style="margin:0 0 12px">Choj is across the Parvati river. You reach it only on foot, over a footbridge, 10 to 30 minutes with bags. <a href="'+mapLink('Choj bridge Kasol')+'" target="_blank" rel="noopener">See the bridge on the map</a></div>':'';
- $('stayList').innerHTML=head+note+(list.length?'<div class="grid">'+list.map(function(s){
-  var sel=cur.id===s.id;
-  return '<div class="card opt'+(sel?' sel':'')+'"><h3>'+s.n+'</h3><span class="small muted">'+(s.k==='h'?'Hostel':s.k==='r'?'Hotel or homestay':'Airbnb')+' · '+s.info+'</span><div class="row between"><span><span class="price">'+inr(s.total/N)+'</span> <span class="small muted">each · '+inr(s.total)+' total</span></span>'+(sel?'':diff(s.total/N,cur.total/N))+'</div><div class="row">'+s.tags.map(function(t){return '<span class="tag">'+t+'</span>'}).join('')+'</div>'+(s.warn?'<span class="small" style="color:var(--warn)">'+s.warn+'</span>':'')+'<div class="row"><button class="btn'+(sel?' primary':'')+'" id="s_'+s.id+'" data-set="s_stay" data-v="'+s.id+'" aria-pressed="'+sel+'">'+(sel?'Selected ✓':'Choose')+'</button>'+ext(stayLink(s),'View and book')+ext(mapLink(s.n+(inChoj(s)?', Choj, Kasol':', Kasol')),'Map')+'</div></div>';
- }).join('')+'</div>':'<div class="card muted">No stay matches. Clear the search or choose All.</div>')+'<p class="small muted" style="margin-top:12px">Some Booking.com prices need a free sign-in. Choose beds yourself where a dorm is suggested.</p>';
+ var from=nights()[0]||arrival().d;
+ $('stayList').innerHTML='<p class="small muted" style="margin-bottom:10px">'+list.length+' stays. Prices are for one night.</p>'+(list.length?'<div class="grid">'+list.map(function(s){
+  var n=used[s.id]||0;
+  return '<div class="card opt'+(n?' sel':'')+'"><h3>'+s.n+'</h3><span class="small muted">'+AREAS[s.area]+' · '+(s.k==='h'?'Hostel':s.k==='r'?'Hotel or homestay':'Airbnb')+' · '+s.info+'</span><div><span class="price">'+inr(s.night/N)+'</span> <span class="small muted">each · '+inr(s.night)+' for six</span></div><div class="row">'+(n?'<span class="tag">In plan, '+n+(n>1?' nights':' night')+'</span>':'')+s.tags.map(function(t){return '<span class="tag">'+t+'</span>'}).join('')+'</div>'+(s.warn?'<span class="small" style="color:var(--warn)">'+s.warn+'</span>':'')+'<div class="row"><button class="btn primary" id="use_'+s.id+'" data-use="'+s.id+'">Use every night</button><a class="btn" href="#plan">Pick a night</a>'+ext(stayLink(s,from,addDays(from,1)),'View')+ext(mapLink(s.n+', '+AREAS[s.area]),'Map')+'</div></div>';
+ }).join('')+'</div>':'<div class="card muted">No stay matches that name.</div>');
 }
-
-/* ---------- checklist ---------- */
-function check(id,label,extra){var on=!!st['ck_'+id];return '<label class="check'+(on?' done':'')+'"><input type="checkbox" id="ck_'+id+'" data-check="'+id+'"'+(on?' checked':'')+'><span>'+label+'</span>'+(extra||'')+'</label>'}
+function check(id,label){var on=!!st.ck[id];return '<label class="check'+(on?' done':'')+'"><input type="checkbox" id="ck_'+id+'" data-check="'+id+'"'+(on?' checked':'')+'><span>'+esc(label)+'</span></label>'}
 function renderChecklist(){
- var all=[],book='';
- BOOK.forEach(function(b){
-  var k=b[2],label=b[1],link;
-  if(tempo()&&k==='back')return;
-  if(k==='stay'){var s=stay();label+=': '+s.n;link=stayLink(s)}
-  else{var o=pick(k);label+=': '+o.n;link=o.link}
-  all.push(b[0]);book+=check(b[0],label,' <a href="'+link+'" target="_blank" rel="noopener">Open</a>');
- });
- LISTS.forEach(function(g){g[1].forEach(function(i){all.push(i[0])})});
- var done=all.filter(function(i){return st['ck_'+i]}).length;
- var html='<div class="card"><div class="row between"><h3>'+(done===all.length?'All set':(all.length-done)+' left to do')+'</h3><span class="muted num">'+done+' of '+all.length+'</span></div><div class="bar"><i style="width:'+(done/all.length*100)+'%"></i></div></div>';
- html+='<h2>Bookings</h2><div class="card">'+book+'</div>';
- LISTS.forEach(function(g){html+='<h2>'+g[0]+'</h2><div class="card">'+g[1].map(function(i){return check(i[0],i[1])}).join('')+'</div>'});
- $('checkList').innerHTML=html;
+ var books=[['out','Book travel to '+BASES[st.base].n+': '+outOpt().n]];
+ stayRuns().forEach(function(r){books.push(['stay-'+r.s.id+'-'+r.from,'Book '+r.s.n+' from '+dayName(r.from)])});
+ books.push(['back','Book the return: '+backOpt().n]);
+ var all=books.map(function(b){return b[0]});LISTS.forEach(function(g){g[1].forEach(function(i){all.push(i[0])})});
+ var done=all.filter(function(i){return st.ck[i]}).length;
+ $('checkList').innerHTML='<div class="card"><div class="row between"><h3>'+(done===all.length?'All set':(all.length-done)+' left to do')+'</h3><span class="muted num">'+done+' of '+all.length+'</span></div><div class="bar"><i style="width:'+(done/all.length*100)+'%"></i></div></div><h2>Bookings</h2><div class="card">'+books.map(function(b){return check(b[0],b[1])}).join('')+'</div>'+LISTS.map(function(g){return '<h2>'+g[0]+'</h2><div class="card">'+g[1].map(function(i){return check(i[0],i[1])}).join('')+'</div>'}).join('');
 }
 
 /* ---------- sheet, toast, share ---------- */
-var sheetOpen=null, lastFocus=null, toastTimer=null, undoState=null;
+var sheetOpen=null,lastFocus=null,toastTimer=null;
 function sheetHtml(){
+ var x='<button class="x" data-close="1" id="closeBtn" aria-label="Close">×</button>';
  if(sheetOpen==='share'){
   var msg=shareText();
-  return '<button class="x" data-close="1" id="closeBtn" aria-label="Close">×</button><div class="in" style="padding-top:20px"><h3>Share with the group</h3><p class="small muted">Send the link, or the whole plan as text.</p><div class="row"><a class="btn primary" href="https://wa.me/?text='+encodeURIComponent(msg)+'" target="_blank" rel="noopener">Send on WhatsApp</a><button class="btn" id="copyLink" data-copy="link">Copy link</button><button class="btn" id="copyPlan" data-copy="plan">Copy plan</button></div><p class="small muted" id="copied" role="status"></p><textarea id="copyBox" readonly aria-label="Plan text">'+msg.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</textarea></div>';
+  return x+'<div class="in" style="padding-top:20px"><h3>Share with the group</h3><p class="small muted">This sends the plan as text. The link opens the planner with its default plan.</p><div class="row"><a class="btn primary" href="https://wa.me/?text='+encodeURIComponent(msg)+'" target="_blank" rel="noopener">Send on WhatsApp</a><button class="btn" id="copyLink" data-copy="link">Copy link</button><button class="btn" id="copyPlan" data-copy="plan">Copy plan</button></div><p class="small muted" id="copied" role="status"></p><textarea id="copyBox" readonly aria-label="Plan text">'+esc(msg)+'</textarea></div>';
  }
- var p=byId(PLACES,sheetOpen),i=INFO[p.id],k=legOf(p.id),o=k?pick(k):null;
- return '<button class="x" data-close="1" id="closeBtn" aria-label="Close">×</button><div class="shot">'+shot(p)+(i.img?'<span class="cr">'+i.cap+' · '+credit(i)+'</span>':'')+'</div><div class="in"><div class="row between"><h3 style="font-size:22px">'+p.n+'</h3><span class="tag">'+p.day+' Dec · about '+p.h+' h</span></div><p><strong>Known for:</strong> '+i.k+'</p><p><strong>Best part:</strong> '+i.b+'</p><p>'+p.d+'</p>'+(p.id==='naggar'?'<p class="note">The castle is reported closed for restoration.</p>':'')+'<p class="small muted">'+i.a+(i.r?' · Google rating '+i.r:'')+'</p>'+(o?'<p class="small"><strong>Getting there:</strong> '+o.n+', '+inr(per(o))+' each</p>':'')+'<div class="row"><button class="btn'+(chosen(p.id)?'':' primary')+'" id="sh_toggle" data-place="'+p.id+'" '+(possible(p)?'':'disabled')+'>'+(!possible(p)?'No time with a day bus':chosen(p.id)?'Remove from plan':'Add to plan')+'</button>'+ext(mapLink(i.q),'Open in Google Maps')+'</div></div>';
+ var p=byId(PLACES,sheetOpen),i=img(p),on=has(p.id);
+ return x+'<div class="shot">'+shot(p)+(i?'<span class="cr">'+credit(i)+'</span>':'')+'</div><div class="in"><h3 style="font-size:22px">'+p.n+'</h3><div class="row"><span class="tag">'+hrs(p.h)+' there</span><span class="tag">'+(p.tr?hrs(p.tr)+' each way from '+BASES[p.base].n:'At '+BASES[p.base].n)+'</span>'+(p.warn?'<span class="tag w">'+p.warn+'</span>':'')+'</div><p><strong>Known for:</strong> '+p.k+'</p><p><strong>Good to know:</strong> '+p.d+'</p><p class="small muted">About '+p.alt+' m high. '+(p.cost?'Ride about '+inr(p.cost)+' for the group, both ways (estimate).':'No ride needed.')+'</p><div class="row"><button class="btn'+(on?'':' primary')+'" id="sh_toggle" data-toggle="'+p.id+'">'+(on?'Remove from plan':'Add to plan')+'</button>'+ext(mapLink(p.q),'Open in Google Maps')+'</div></div>';
 }
 function openSheet(id){
  if(!sheetOpen)lastFocus=document.activeElement&&document.activeElement.id;
@@ -656,14 +880,13 @@ function openSheet(id){
  var c=$('closeBtn');if(c&&c.focus)c.focus({preventScroll:true});
 }
 function closeSheet(){sheetOpen=null;$('veil').hidden=true;var f=lastFocus&&$(lastFocus);if(f&&f.focus)f.focus({preventScroll:true})}
-function toast(text,prev){
- undoState=prev;
- var t=$('toast');t.innerHTML='<span>'+text+'</span><button id="undoBtn" data-undo="1">Undo</button>';t.hidden=false;
+function toast(text){
+ var t=$('toast');t.innerHTML='<span>'+esc(text)+'</span><button id="undoBtn" data-undo="1">Undo</button>';t.hidden=false;
  clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.hidden=true},6000);
 }
 function shareText(){
- var t='Kasol trip, 23 to 25 December, 6 of us\n';
- plan().forEach(function(d){t+='\n'+d.day+' Dec: '+d.title+'\n';d.items.forEach(function(i){t+='  '+i.t+' '+i.x+'\n'})});
+ var t=BASES[st.base].n+' trip, 6 of us\n';
+ timeline().forEach(function(d){t+='\n'+dayName(d.d)+': '+d.title+'\n';d.rows.forEach(function(r){t+='  '+(r.kind==='sleep'?'Night':fromMin(r.t))+' '+r.x+'\n'})});
  t+='\nAbout '+inr(total())+' each, '+inr(total()*N)+' for six.\n'+SITE;
  return t;
 }
@@ -673,8 +896,8 @@ function copy(text){
 }
 
 /* ---------- shell ---------- */
-var VIEWS=[['trip','Trip','M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z'],['places','Places','M12 21s-7-6.2-7-11.500a7 7 0 0 1 14 0C19 14.800 12 21 12 21zM12 12a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5z'],['travel','Travel','M6 17h12M5 17V6a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v11zM5 11h14M8 20v-3M16 20v-3'],['stay','Stay','M3 19V5M3 15h18v4M21 15v-3a3 3 0 0 0-3-3h-7v6M7 12a1.800 1.800 0 1 0 0-3.600 1.800 1.800 0 0 0 0 3.600z'],['checklist','Checklist','M9 6h12M9 12h12M9 18h12M3 6l1.500 1.500L7 5M3 12l1.500 1.500L7 11M3 18l1.500 1.500L7 17']];
-var RENDER={trip:renderTrip,places:renderPlaces,travel:renderTravel,stay:renderStay,checklist:renderChecklist};
+var VIEWS=[['trip','Trip','M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z'],['plan','Plan','M4 6h16v14H4zM4 10h16M8 3v4M16 3v4M12 13v4M10 15h4'],['places','Places','M12 21s-7-6.2-7-11.500a7 7 0 0 1 14 0C19 14.800 12 21 12 21zM12 12a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5z'],['stay','Stay','M3 19V5M3 15h18v4M21 15v-3a3 3 0 0 0-3-3h-7v6M7 12a1.800 1.800 0 1 0 0-3.600 1.800 1.800 0 0 0 0 3.600z'],['checklist','Checklist','M9 6h12M9 12h12M9 18h12M3 6l1.500 1.500L7 5M3 12l1.500 1.500L7 11M3 18l1.500 1.500L7 17']];
+var RENDER={trip:renderTrip,plan:renderPlan,places:renderPlaces,stay:renderStay,checklist:renderChecklist};
 function render(){
  var focus=document.activeElement&&document.activeElement.id;
  RENDER[ui.view]();
@@ -697,63 +920,94 @@ function flags(){
  for(var i=0;i<30;i++){var x=4+i*13.2,u=(x+4)/400,y=2+20*u*(1-u);s+='<path d="M'+x+' '+y.toFixed(1)+'h9l-1 11h-7z" style="fill:'+c[i%5]+'"/>'}
  $('flags').innerHTML=s;
 }
-function countdown(){
- var now=new Date(),today=new Date(now.getFullYear(),now.getMonth(),now.getDate()),n=Math.round((new Date(2026,11,22)-today)/864e5);
- $('countdown').textContent=n>1?n+' days to go':n===1?'We leave tomorrow':n===0?'We leave tonight':n>=-4?'On the trip':'Trip done';
-}
 function theme(t){if(t)document.documentElement.setAttribute('data-theme',t)}
-
 var nav=VIEWS.map(function(v){return '<a href="#'+v[0]+'"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="'+v[2]+'"/></svg><span>'+v[1]+'</span></a>'}).join('');
 document.querySelectorAll('.tabs').forEach(function(n){n.innerHTML=nav});
 
+function setBase(base){
+ change(function(){
+  var keep=st,fresh=preset(base);
+  fresh.leaveDate=keep.leaveDate;fresh.backDate=keep.backDate;fresh.ck=keep.ck;fresh.food=keep.food;fresh.spare=keep.spare;fresh.buf=keep.buf;fresh.items=[];
+  st=fresh;
+ },'Switched to '+BASES[base].n+'. Add places, or press Suggest a plan.');
+}
+function item(u){for(var i=0;i<st.items.length;i++)if(st.items[i].u===Number(u))return st.items[i];return null}
+
 document.addEventListener('click',function(e){
  if(e.target===$('veil')){closeSheet();return}
- var sum=e.target.closest('#knowSum');if(sum){ui.knowOpen=!ui.knowOpen;return}
- var b=e.target.closest('button,[data-open]');if(!b)return;
- var d=b.dataset,p={};
- if(d.set){p[d.set]=d.v;save(p)}
- else if(d.place){p['p_'+d.place]=!st['p_'+d.place];save(p)}
- else if(d.booked){p['ck_'+d.booked]=!st['ck_'+d.booked];save(p,true)}
- else if(d.step){p[d.step]=Math.max(0,Number(st[d.step])+Number(d.by));save(p,true)}
+ if(e.target.closest('#knowSum')){ui.knowOpen=!ui.knowOpen;return}
+ var b=e.target.closest('button,g[data-open]');if(!b)return;
+ var d=b.dataset;
+ if(d.base){if(d.base!==st.base)setBase(d.base)}
+ else if(d.out){change(function(){st.out=d.out;st.leaveTime=outOpt().time;refit()})}
+ else if(d.back){change(function(){st.back=d.back;st.backTime=backOpt().time;refit()})}
+ else if(d.toggle){
+  var id=d.toggle,p=byId(PLACES,id);
+  if(has(id))change(function(){removePlace(id)},p.n+' removed.');
+  else{var fitted=true;change(function(){fitted=addPlace(id)},p.n+' added.');if(!fitted)toast(p.n+' does not fit yet. Check its timing on the Plan tab.')}
+ }
+ else if(d.del){var it=item(d.del);if(it)change(function(){st.items=st.items.filter(function(x){return x!==it})},placeOf(it).n+' removed.')}
+ else if(d.dur){var t=item(d.dur);if(t)change(function(){t.h=Math.max(0.5,Math.min(14,t.h+Number(d.by)))})}
+ else if(d.buf){change(function(){st.buf=Math.max(0,Math.min(120,st.buf+Number(d.buf)))})}
+ else if(d.booked){change(function(){st.ck[d.booked]=!st.ck[d.booked]})}
+ else if(d.step){change(function(){st[d.step]=Math.max(0,st[d.step]+Number(d.by))})}
+ else if(d.use){var s=byId(STAYS,d.use);
+  if(s.base!==st.base){toast(s.n+' is near '+BASES[s.base].n+'. Switch base on the Plan tab first, or pick it for one night.');return}
+  change(function(){nights().forEach(function(n){st.stays[n]=s.id})},s.n+' set for every night.')}
  else if(d.open){openSheet(d.open)}
  else if(d.close){closeSheet()}
- else if(d.undo){var back=undoState;$('toast').hidden=true;if(back)save(back,true)}
- else if(d.day){ui.day=d.day;render()}
- else if(d.travel){ui.travel=d.travel;render()}
- else if(d.stay){ui.stay=d.stay;render()}
- else if(d.goto){if(d.goto==='stay'){location.hash='stay'}else{ui.travel=d.goto;location.hash='travel'}}
+ else if(d.undo){$('toast').hidden=true;var prev=history_.pop();if(prev){st=clean(JSON.parse(prev));persist();push();render()}}
+ else if(d.pbase){ui.placeBase=d.pbase;render()}
+ else if(d.area){ui.stayArea=d.area;render()}
  else if(d.copy){copy(d.copy==='link'?SITE:shareText())}
  else if(d.share||b.id==='shareBtn'){openSheet('share')}
  else if(b.id==='themeBtn'){
   var cur=document.documentElement.getAttribute('data-theme')||(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
   var next=cur==='dark'?'light':'dark';theme(next);try{localStorage.setItem('kasol-theme',next)}catch(err){}
  }
- else if(b.id==='resetBtn'){
-  var patch={},prev={};
-  Object.keys(DEF).forEach(function(k){if(st[k]!==DEF[k]){patch[k]=DEF[k];prev[k]=st[k]}});
-  if(!Object.keys(patch).length){toast('You already have the recommended plan.',null);return}
-  save(patch,true);toast('Back to the recommended plan.',prev);
- }
+ else if(b.id==='arrangeBtn'){var left=0;change(function(){left=autoArrange()},'Timings rearranged.');if(left)toast(left+(left>1?' stops do':' stop does')+' not fit. Remove one or add a day.')}
+ else if(b.id==='suggestBtn'){change(function(){
+   st.items=[];PLACES.filter(function(p){return p.base===st.base&&p.pop}).sort(function(a,c){return (c.h+2*c.tr)-(a.h+2*a.tr)}).forEach(function(p){
+    var days=tripDays(),later=days.slice(1),long_=p.h+2*p.tr>4;
+    if(!addPlace(p.id))st.items.pop();
+    else if(long_&&later.length){var i=st.items[st.items.length-1],s=findSlot(i,later);if(s){i.d=s.d;i.t=s.t}}
+   });
+  },'Suggested plan added.')}
+ else if(b.id==='clearBtn'){change(function(){st.items=[]},'All stops removed.')}
+ else if(b.id==='resetBtn'){change(function(){var ck=st.ck;st=preset('kasol');st.ck=ck},'Back to our Kasol plan.')}
 });
-/* place filter chips share data-place with switches, so handle them first */
-document.getElementById('placeChips').addEventListener('click',function(e){
- var b=e.target.closest('button');if(!b)return;e.stopPropagation();ui.place=b.dataset.place;render();
+document.addEventListener('change',function(e){
+ var t=e.target;
+ if(t.dataset&&t.dataset.check){change(function(){st.ck[t.dataset.check]=t.checked})}
+ else if(t.dataset&&t.dataset.night){change(function(){st.stays[t.dataset.night]=t.value})}
+ else if(t.dataset&&t.dataset.item){var i=item(t.dataset.item);if(!i)return;
+  if(t.dataset.f==='d')change(function(){i.d=t.value;var s=findSlot(i,[t.value]);if(s)i.t=s.t});
+  else if(isTime(t.value))change(function(){i.t=toMin(t.value)})}
+ else if(t.id==='leaveDate'&&isDate(t.value)){change(function(){var gap=dObj(st.backDate)-dObj(st.leaveDate),shift=dObj(t.value)-dObj(st.leaveDate);st.items.forEach(function(i){i.d=iso(new Date(dObj(i.d).getTime()+shift))});var moved={};Object.keys(st.stays).forEach(function(d){moved[iso(new Date(dObj(d).getTime()+shift))]=st.stays[d]});st.stays=moved;st.leaveDate=t.value;st.backDate=iso(new Date(dObj(t.value).getTime()+gap));refit()})}
+ else if(t.id==='backDate'&&isDate(t.value)){change(function(){st.backDate=t.value;refit()})}
+ else if((t.id==='leaveTime'||t.id==='backTime')&&isTime(t.value)){change(function(){st[t.id]=t.value;refit()})}
+ else if(t.id==='food'||t.id==='spare'){change(function(){st[t.id]=Math.max(0,Number(t.value)||0)})}
+ else if(t.id==='staySort'){ui.sort=t.value;render()}
+});
+document.addEventListener('input',function(e){if(e.target.id==='staySearch'){ui.q=e.target.value;renderStay()}});
+document.addEventListener('submit',function(e){
+ e.preventDefault();
+ if(e.target.id!=='customForm')return;
+ var name=$('customName').value.trim(),h=Number($('customHours').value)||1;
+ if(!name){$('customName').focus();return}
+ change(function(){
+  var u=st.items.reduce(function(m,i){return Math.max(m,i.u)},0)+1,it={u:u,p:'custom',name:name.slice(0,60),d:tripDays()[0],t:540,h:Math.max(.5,Math.min(14,h))};
+  st.items.push(it);var slot=findSlot(it,tripDays());if(slot){it.d=slot.d;it.t=slot.t}
+ },name+' added.');
+ $('customName').value='';
 });
 document.addEventListener('keydown',function(e){
  if(e.key==='Escape'&&sheetOpen)closeSheet();
  if((e.key==='Enter'||e.key===' ')&&e.target.closest){var g=e.target.closest('g[data-open]');if(g){e.preventDefault();openSheet(g.getAttribute('data-open'))}}
 });
-document.addEventListener('change',function(e){
- var t=e.target,p={};
- if(t.dataset&&t.dataset.check){p['ck_'+t.dataset.check]=t.checked;save(p,true)}
- else if(t.id==='food'||t.id==='buffer'){p[t.id]=Math.max(0,Number(t.value)||0);save(p,true)}
- else if(t.id==='staySort'){ui.sort=t.value;render()}
-});
-document.addEventListener('input',function(e){if(e.target.id==='staySearch'){ui.q=e.target.value;renderStay()}});
 window.addEventListener('hashchange',show);
 try{theme(localStorage.getItem('kasol-theme'))}catch(e){}
-$('heroCredit').innerHTML='Photo: '+credit(INFO.market);
-flags();countdown();show();connect();
+flags();show();connect();
 })();
 </script>
 </body>
