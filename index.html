@@ -321,7 +321,7 @@ svg.map g[data-open]{cursor:pointer}
     </div>
     <div class="row" style="margin-top:18px">
       <button class="btn primary" data-share="1">Share with the group</button>
-      <button class="btn" id="resetBtn">Back to our Kasol plan</button>
+      <button class="btn" id="resetBtn">Back to our recommended plan</button>
     </div>
     <footer><p><span id="sync">This plan is saved on this device.</span> Prices were seen on 13 and 14 December 2026 and change quickly. Distances are from OpenStreetMap. Travel times, ride costs and traffic levels are rough estimates.</p></footer>
   </section>
@@ -445,34 +445,34 @@ var PLACES=[
 /* Stays: price per night for six, taxes included, seen 13 and 14 Dec 2026 */
 var S=function(id,area,k,n,night,info,ref,tags,warn){return {id:id,base:area==='tosh'?'kasol':area==='sangla'?'kalpa':area==='choj'?'kasol':area,area:area,k:k,n:n,night:night,info:info,ref:ref,tags:tags||[],warn:warn}};
 var STAYS=[
- S('brahma','choj','r','House of Brahma',6752,'9.3 (44) · 3 double rooms','wonder-hill',['Our pick','Pay at property'],'Cancelling costs the full price. Pick the 3 Economy Double Rooms.'),
- S('nomads','choj','h','Nomads Hostel',5017,'8.5 (89) · dorm','nomads-hostel-kasol1',['Free cancel'],'Price may need a Booking.com sign-in. Ages 18 to 40.'),
+ S('brahma','choj','r','House of Brahma',5649,'9.3 (44) · price for 23 Dec','wonder-hill',['Our pick','Pay at property'],'Cancelling costs the full price. Pick the 3 Economy Double Rooms.'),
+ S('nomads','choj','h','Nomads Hostel',3008,'8.5 (89) · dorm','nomads-hostel-kasol1',['Free cancel'],'Price may need a Booking.com sign-in. Ages 18 to 40.'),
  S('formosah','choj','a','Formosa art hostel',4075,'5.0 (3) · dorm bunks','1672311068707578015',['Free cancel']),
  S('formosav','choj','a','Formosa villa, whole house',6240,'No reviews yet · 5 bedrooms','1446877724172720175',['Free cancel']),
- S('pedge','choj','r','Parvati’s Edge',11160,'3 king rooms','parvatis-edge',['Free cancel']),
+ S('pedge','choj','r','Parvati’s Edge',12600,'3 king rooms','parvatis-edge',['Free cancel']),
  S('goons','choj','r','Giggling Goons Cabins',11907,'9.0 (18) · 3 rooms','giggling-goons'),
  S('beinghim','choj','r','Being Himalayan Chojh',15064,'9.9 (11) · 3 double rooms','being-himalayan-chojh-manikaran'),
  S('amigos','kasol','h','AmigosIndia Kasol',5626,'9.3 (3)','amigosindia-kasol-kasol'),
  S('parvati','kasol','h','Parvati’s Lap Villa and Hostel',7254,'9.6 (67) · 5.2 km out','parvatis-lap'),
- S('grham','kasol','h','Grham Hostel, Katagla',8350,'9.2 (137)','grham-kasol',['Free cancel','Female dorm']),
+ S('grham','kasol','h','Grham Hostel, Katagla',5993,'9.2 (137)','grham-kasol',['Free cancel','Female dorm']),
  S('gostops','kasol','h','goSTOPS Kasol',8648,'8.6 (78) · central','gostops-kasol',[],'Non-refundable.'),
  S('zostel','kasol','h','Zostel Kasol, Main Market',14231,'8.7 (29)','zostel-kasol-main-market',['Free cancel','Female dorm']),
  S('hosteller','kasol','h','The Hosteller Kasol',17801,'8.6 (379)','the-hosteller-kasol',['Free cancel']),
  S('asia','kasol','r','Hotel Asia Holiday',23959,'9.8 (102) · heated','regal-retreat-jari',['Free cancel','Heated']),
  S('jari','kasol','a','3-bedroom flat in Jari',3528,'5.0 (6) · before Kasol','1675252968597902905',['Free cancel'],'The listing says no hot water.'),
 
- S('solitude','tosh','r','Solitude Summit Tosh',3989,'10 (3)','solitute-summit',['Free cancel']),
- S('thirdeye','tosh','r','Third Eye Tosh',4410,'8.4 (43)','third-eye-tosh',['Free cancel','Our pick']),
- S('ashrum','tosh','r','L’Ashrum Cafe and Inn',5072,'7.6 (15)','ashrum-cafe-amp-inn',['Free cancel']),
- S('mview','tosh','r','Mountain View Guesthouse',6863,'9.0 (2)','mountain-view-guesthouses-amp-cafe'),
- S('shiva','tosh','r','Shiva Mountain Guest House',7115,'8.8 (94)','shiva-mountain-guest-house-amp-cafe',['Free cancel']),
- S('whoopt','tosh','h','Whoopers Hostel Tosh',7140,'9.0 (254)','whoopers-hostel-tosh'),
+ S('solitude','tosh','r','Solitude Summit Tosh',7975,'10 (3)','solitute-summit',['Free cancel']),
+ S('thirdeye','tosh','r','Third Eye Tosh',4410,'8.4 (43)','third-eye-tosh',['Free cancel'],'Not listed for 24 Dec when last checked.'),
+ S('ashrum','tosh','r','L’Ashrum Cafe and Inn',5072,'7.6 (15)','ashrum-cafe-amp-inn',['Free cancel'],'Not listed for 24 Dec when last checked.'),
+ S('mview','tosh','r','Mountain View Guesthouse',7115,'9.0 (2)','mountain-view-guesthouses-amp-cafe'),
+ S('shiva','tosh','r','Shiva Mountain Guest House',8789,'8.8 (94) · price for 24 Dec','shiva-mountain-guest-house-amp-cafe',['Our pick','Free cancel']),
+ S('whoopt','tosh','h','Whoopers Hostel Tosh',27113,'9.0 (254)','whoopers-hostel-tosh'),
  S('hotel19','tosh','r','Hotel 19 Tosh',7371,'8.0 (14)','19-tosh-kullu'),
- S('blueh','tosh','r','Blue Heaven Tosh',8883,'8.3 (3)','blue-heaven-tosh',['Free cancel']),
- S('sukoon','tosh','r','Sukoon Retreat Guesthouse',9684,'7.9 (16)','sukoon-retreat-guesthouse',['Free cancel']),
- S('yamuna','tosh','r','Yamuna Guest House',9765,'9.5 (24)','yamuna-guest-house-tosh'),
+ S('blueh','tosh','r','Blue Heaven Tosh',8243,'8.3 (3)','blue-heaven-tosh',['Free cancel']),
+ S('sukoon','tosh','r','Sukoon Retreat Guesthouse',13392,'7.9 (16)','sukoon-retreat-guesthouse',['Free cancel']),
+ S('yamuna','tosh','r','Yamuna Guest House',7560,'9.5 (24)','yamuna-guest-house-tosh'),
  S('hillice','tosh','r','Hill Ice Guesthouse',11025,'8.5 (4)','hill-ice-guesthouse',['Free cancel']),
- S('cafekush','tosh','r','Cafekush Tosh',13950,'9.1 (82)','cafe-kush-tosh'),
+ S('cafekush','tosh','r','Cafekush Tosh',10230,'9.1 (82)','cafe-kush-tosh'),
 
  S('hostelgia','manali','h','La Hostelgia',3856,'9.0 (67)','la-hostelgia',['Free cancel','Our pick','Female dorm'],'Cash only.'),
  S('geeta','manali','a','Geeta Villas, 3 bedrooms',4500,'4.71 (58) · kitchen','880853091163289225',['Free cancel']),
@@ -543,16 +543,17 @@ var isDate=function(x){return /^\d{4}-\d\d-\d\d$/.test(x)&&!isNaN(dObj(x))};
 var isTime=function(x){return /^([01]\d|2[0-3]):[0-5]\d$/.test(x)};
 
 /* ---------- state ---------- */
-var KEY='trip-plan-v4';
+var KEY='trip-plan-v5';
 function preset(base){
  var b=BASES[base];
  var s={base:base,leaveDate:'2026-12-22',out:b.out,leaveTime:'',backDate:'2026-12-25',back:b.back,backTime:'',stays:{},items:[],buf:30,food:750,spare:1000,ck:{}};
  s.leaveTime=byId(TRAVEL[base].out,b.out).time;s.backTime=byId(TRAVEL[base].back,b.back).time;
  if(base==='kalpa'){s.backDate='2026-12-27'}
- var items={kasol:[['manikaran','2026-12-23','09:00'],['chalal','2026-12-23','13:00'],['choj','2026-12-23','16:00'],['tosh','2026-12-24','10:00'],['market','2026-12-25','11:00']],
-  manali:[['oldmanali','2026-12-23','15:00'],['solang','2026-12-24','09:30'],['mall','2026-12-24','16:30'],['hadimba','2026-12-25','10:00']],
-  kalpa:[['chini','2026-12-24','09:00'],['suicide','2026-12-24','13:00'],['roghi','2026-12-24','15:00']]};
- items[base].forEach(function(x,i){var p=byId(PLACES,x[0]);s.items.push({u:i+1,p:x[0],d:x[1],t:toMin(x[2]),h:p.h})});
+ if(base==='kasol')s.stays={'2026-12-23':'brahma','2026-12-24':'shiva'};
+ var items={kasol:[['manikaran','2026-12-23','09:00'],['chalal','2026-12-23','13:00'],['market','2026-12-23','17:00'],['tosh','2026-12-24','11:00',5],['market','2026-12-25','11:30',2]],
+  manali:[['oldmanali','2026-12-23','15:30'],['solang','2026-12-24','09:00'],['mall','2026-12-24','16:30'],['hadimba','2026-12-25','09:30']],
+  kalpa:[['chini','2026-12-24','09:30'],['suicide','2026-12-24','13:00'],['roghi','2026-12-24','15:00']]};
+ items[base].forEach(function(x,i){var p=byId(PLACES,x[0]);s.items.push({u:i+1,p:x[0],d:x[1],t:toMin(x[2]),h:x[3]||p.h})});
  return s;
 }
 function clean(raw){
@@ -565,6 +566,7 @@ function clean(raw){
  if(byId(TRAVEL[base].out,raw.out))s.out=raw.out;
  if(byId(TRAVEL[base].back,raw.back))s.back=raw.back;
  ['buf','food','spare'].forEach(function(k){var n=Number(raw[k]);if(raw[k]!==undefined&&n>=0&&n<100000)s[k]=n});
+ if(raw.stays&&typeof raw.stays==='object')s.stays={};
  if(raw.stays&&typeof raw.stays==='object')Object.keys(raw.stays).forEach(function(d){if(isDate(d)&&byId(STAYS,raw.stays[d]))s.stays[d]=raw.stays[d]});
  if(raw.ck&&typeof raw.ck==='object')Object.keys(raw.ck).forEach(function(k){if(/^[a-z0-9_-]+$/i.test(k))s.ck[k]=!!raw.ck[k]});
  if(Array.isArray(raw.items))s.items=raw.items.slice(0,60).filter(function(i){return i&&(i.p==='custom'||byId(PLACES,i.p))&&isDate(i.d)}).map(function(i,n){
@@ -576,7 +578,7 @@ function clean(raw){
 var stored=null;
 try{stored=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 var st=clean(stored);
-if(!stored){try{var old=JSON.parse(localStorage.getItem('kasol-plan-v2'))||{};Object.keys(old).forEach(function(k){if(k.indexOf('ck_')===0&&old[k])st.ck[k.slice(3)]=true})}catch(e){}}
+if(!stored){try{var old=JSON.parse(localStorage.getItem('trip-plan-v4'))||{};Object.keys(old.ck||{}).forEach(function(k){if(old.ck[k])st.ck[k]=true})}catch(e){}}
 var ui={view:'trip',placeBase:'',stayArea:'',sort:'pick',q:'',knowOpen:false,day:'all'};
 
 var docRef=null,ready=false,busy=false,queued=false,readOnly=false;
@@ -593,7 +595,7 @@ function connect(){
  if(!window.claude||!window.claude.use)return;
  window.claude.use('db').then(function(db){
   if(!db)return;
-  docRef=db.doc('trip/v4');
+  docRef=db.doc('trip/v5');
   docRef.onSnapshot(function(snap){
    if(!snap.exists&&snap.metadata&&snap.metadata.fromCache)return;
    ready=true;
@@ -1051,7 +1053,7 @@ function timeline(){
 function budget(){
  var rows=[['Travel to '+BASES[st.base].n,per(outOpt()),'var(--f-blue)'],['Return to Delhi',per(backOpt()),'var(--f-green)']];
  var seen={},rides=0,moves=0,stays=0;
- st.items.forEach(function(i){var p=placeOf(i);if(!p.ride||!p.cost)return;var key=i.d+p.ride;if(seen[key])return;if(wakeArea(i.d)==='tosh'&&p.ride==='barshaini')return;seen[key]=1;rides+=p.cost/N});
+ st.items.forEach(function(i){var p=placeOf(i);if(!p.ride||!p.cost)return;var key=i.d+p.ride;if(seen[key])return;if((wakeArea(i.d)==='tosh'||eveningArea(i.d)==='tosh')&&p.ride==='barshaini')return;seen[key]=1;rides+=p.cost/N});
  tripDays().forEach(function(d){var m=moveOn(d);if(m)moves+=m.cost/N});
  nights().forEach(function(d){stays+=stayFor(d).night/N});
  rows.push(['Local rides and guides',rides,'var(--f-yellow)']);
@@ -1234,8 +1236,9 @@ function warnings(){
  if(st.base==='kalpa')w.push(['w','Kalpa is 18 to 20 hours each way. Plan at least five days. Many Kinnaur roads were blocked by snow on 11 December.']);
  var snowy=tripDays().filter(function(d){var x=wx(st.base,d);return x&&x.snow>=0.5||st.items.some(function(i){if(i.d!==d||i.p==='custom')return false;var y=wx(i.p,d);return y&&y.snow>=0.5})});
  if(snowy.length)w.push(['w','Snow is forecast on '+snowy.map(dayName).join(', ')+'. Good for snow, but roads can close. Keep a backup stop.']);
- var cold=null;tripDays().forEach(function(d){var x=wx(st.base,d);if(x&&(cold===null||x.min<cold))cold=x.min});
+ var cold=null;tripDays().forEach(function(d){var x=wx(valid()&&d<st.backDate?stayFor(d).area:st.base,d);if(x&&(cold===null||x.min<cold))cold=x.min});
  if(cold!==null&&cold<=0)w.push(['w','Nights drop to about '+cold+'° C. Pack thermals and ask stays about heating.']);
+ if(wakeArea(st.backDate)==='tosh')w.push(['w','You come down from Tosh on the day of your bus. Leave by 10 am: snow and Christmas traffic can slow you, and the road can close.']);
  var seen={};
  st.items.forEach(function(i){var p=placeOf(i);if(p.warn&&!seen[p.id]){seen[p.id]=1;w.push(['w',p.n+': '+p.warn+'.'])}});
  var s={};nights().forEach(function(d){var x=stayFor(d);if(x.warn&&!s[x.id]){s[x.id]=1;w.push(['w',x.n+': '+x.warn])}if(x.area==='choj'&&!s.choj){s.choj=1;w.push(['w','Choj has no road to the door. Cross the footbridge before dark.'])}});
