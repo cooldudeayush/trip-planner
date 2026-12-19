@@ -1523,7 +1523,9 @@ function mStore(){try{localStorage.setItem(MKEY,JSON.stringify(money))}catch(e){
 function mId(){return Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-4)}
 function mLive(k){return money.filter(function(e){return !e.del&&(!k||e.k===k)}).sort(function(a,b){return b.t-a.t})}
 function mSum(k){return mLive(k).reduce(function(a,e){return a+e.amt},0)}
-function mNamesList(){var seen={},out=[];mLive().forEach(function(e){var key=e.who.toLowerCase();if(!seen[key]){seen[key]=1;out.push(e.who)}});return out}
+var MNAMES=['Pihu di','Choti di','Ashu','Nishu','Addi'];
+/* the group's names first, then anyone else who has an entry */
+function mNamesList(){var seen={},out=[];MNAMES.concat(mLive().map(function(e){return e.who})).forEach(function(n){var key=n.toLowerCase();if(!seen[key]){seen[key]=1;out.push(n)}});return out}
 function mName(v){var n=v.trim().replace(/\s+/g,' ');var known=mNamesList().filter(function(x){return x.toLowerCase()===n.toLowerCase()})[0];return known||n.charAt(0).toUpperCase()+n.slice(1)}
 function mWhen(t){var d=new Date(t);return d.getDate()+' '+MONTH[d.getMonth()]+', '+pad(d.getHours())+':'+pad(d.getMinutes())}
 function mRow(e){
