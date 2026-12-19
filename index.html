@@ -317,6 +317,12 @@ svg.map g[data-open]{cursor:pointer}
 .guide p{margin-top:6px}
 @media (max-width:640px){.crow{grid-template-columns:minmax(0,1fr) auto}.crow>span:last-child{grid-column:1/-1}.guidepics{aspect-ratio:4/3}}
 
+.mlabel{display:block;font-size:13px;font-weight:700;color:var(--muted);margin-bottom:6px}
+.mcats{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mcats .btn{min-height:46px}
+.mcats .btn[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.catsums{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin-bottom:10px}
+.catsum{display:flex;flex-direction:column;background:var(--soft);border-radius:10px;padding:8px 10px}
 .mbal{font:800 clamp(34px,10vw,48px) var(--display);line-height:1.1;margin:2px 0}
 .balcard{text-align:center;align-items:center}
 .balcard .row{justify-content:center}
@@ -467,11 +473,12 @@ svg.map g[data-open]{cursor:pointer}
         <button type="button" class="btn" id="mTab_in" data-m="mode" data-k="in">+ Add money</button>
       </div>
       <form id="mFormEl" novalidate>
+        <div id="mCatRow"><span class="mlabel">What for</span><div class="mcats"><button type="button" class="btn" id="mCat_transport" data-m="cat" data-c="transport" aria-pressed="false">Transport</button><button type="button" class="btn" id="mCat_hotel" data-m="cat" data-c="hotel" aria-pressed="false">Hotel</button><button type="button" class="btn" id="mCat_food" data-m="cat" data-c="food" aria-pressed="false">Food</button><button type="button" class="btn" id="mCat_misc" data-m="cat" data-c="misc" aria-pressed="false">Miscellaneous</button></div></div>
+        <label><span>How much (₹)</span><input type="number" id="mAmt" inputmode="numeric" min="1" step="1" placeholder="0"></label>
         <label><span id="mWhoLabel">Who paid</span><input type="text" id="mWho" list="mNames" maxlength="30" autocomplete="off" placeholder="Name"></label>
         <datalist id="mNames"></datalist>
         <div class="chips" id="mChips"></div>
-        <label><span>How much (₹)</span><input type="number" id="mAmt" inputmode="numeric" min="1" step="1" placeholder="0"></label>
-        <label><span id="mNoteLabel">What for</span><input type="text" id="mNote" maxlength="80" autocomplete="off"></label>
+        <label><span id="mNoteLabel">Description (optional)</span><input type="text" id="mNote" maxlength="80" autocomplete="off"></label>
         <label class="pocket" id="mPocketRow"><input type="checkbox" id="mPocket"><span>Paid from own pocket, not from the group balance</span></label>
         <p class="issue" id="mError" role="alert"></p>
         <div class="row"><button class="btn primary" id="mSubmit" type="submit"></button><button type="button" class="btn" id="mCancel" data-m="cancel" hidden>Cancel</button></div>
@@ -1482,12 +1489,34 @@ function renderTrip(){
 
 /* ---------- group money: what was put in, what was spent ---------- */
 var MKEY='trip-money-v1';
-var money=[],mMode='out',mEdit=null,mOpen=false,mUndo=null,mTimer=null;
+var money=[],mMode='out',mEdit=null,mOpen=false,mUndo=null,mTimer=null,mCatSel='';
+var MCATS=[['transport','Transport'],['hotel','Hotel'],['food','Food'],['misc','Miscellaneous']];
+/* money already put in before the trip; editable and deletable like any other entry */
+var MSEED=[['seedpihu6k','Pihu di'],['seedchoti6k','Choti di']];
+/* older entries have no category, so read it from the description */
+function mGuess(note){
+ var n=String(note).toLowerCase();
+ if(/bus|taxi|cab|auto|train|ticket|travel|petrol|fuel|fare|ride|volvo/.test(n))return 'transport';
+ if(/hotel|hostel|room|stay|airbnb|guest ?house|homestay|booking/.test(n))return 'hotel';
+ if(/food|dinner|lunch|breakfast|snack|chai|tea|coffee|maggi|meal|water|drink|cafe/.test(n))return 'food';
+ return 'misc';
+}
+function mCat(e){return e.c||mGuess(e.note)}
+function mCatName(id){return MCATS.filter(function(c){return c[0]===id})[0][1]}
 try{money=mClean(JSON.parse(localStorage.getItem(MKEY))||[])}catch(e){money=[]}
 function mClean(list){
  if(!Array.isArray(list))return [];
  return list.slice(0,1000).filter(function(e){return e&&/^[a-z0-9]{4,24}$/.test(e.id)&&(e.k==='in'||e.k==='out')&&Number(e.amt)>0&&Number(e.amt)<1e7}).map(function(e){
-  return {id:e.id,k:e.k,who:String(e.who||'').slice(0,30),amt:Math.round(Number(e.amt)),note:String(e.note||'').slice(0,80),t:Number(e.t)||0,u:Number(e.u)||0,del:e.del?1:0,p:/^[a-z0-9]{4,24}$/.test(e.p)?e.p:''};
+  return {id:e.id,k:e.k,who:String(e.who||'').slice(0,30),amt:Math.round(Number(e.amt)),note:String(e.note||'').slice(0,80),t:Number(e.t)||0,u:Number(e.u)||0,del:e.del?1:0,p:/^[a-z0-9]{4,24}$/.test(e.p)?e.p:'',c:MCATS.some(function(x){return x[0]===e.c})?e.c:''};
+ });
+}
+function mSeed(){
+ MSEED.forEach(function(s){
+  var have=money.filter(function(e){return e.id===s[0]})[0];
+  /* if the same money was also typed in by hand, keep the typed one only */
+  var typed=money.some(function(e){return !e.del&&e.id!==s[0]&&e.k==='in'&&e.amt===6000&&e.who.toLowerCase()===s[1].toLowerCase()});
+  if(!have)money.push({id:s[0],k:'in',who:s[1],amt:6000,note:'',t:new Date(2026,11,20,9,0).getTime(),u:typed?2:1,del:typed?1:0,p:'',c:''});
+  else if(typed&&!have.del&&have.u<=1){have.del=1;have.u=2}
  });
 }
 function mStore(){try{localStorage.setItem(MKEY,JSON.stringify(money))}catch(e){$('mSaveNote').textContent='This browser is not saving. Copy the update link before closing.'}}
@@ -1498,7 +1527,7 @@ function mNamesList(){var seen={},out=[];mLive().forEach(function(e){var key=e.w
 function mName(v){var n=v.trim().replace(/\s+/g,' ');var known=mNamesList().filter(function(x){return x.toLowerCase()===n.toLowerCase()})[0];return known||n.charAt(0).toUpperCase()+n.slice(1)}
 function mWhen(t){var d=new Date(t);return d.getDate()+' '+MONTH[d.getMonth()]+', '+pad(d.getHours())+':'+pad(d.getMinutes())}
 function mRow(e){
- var title=e.k==='out'?e.note:e.who+' added';
+ var title=e.k==='out'?mCatName(mCat(e))+(e.note?' · '+e.note:''):e.who+' added';
  var sub=e.k==='out'?e.who+' paid · '+mWhen(e.t)+(e.p?' · own pocket':''):mWhen(e.t)+(e.note?' · '+e.note:'');
  return '<li><span class="mmain"><b>'+esc(title)+'</b><span class="small muted">'+esc(sub)+'</span></span><b class="num '+(e.k==='in'?'plus':'minus')+'">'+(e.k==='in'?'+':'−')+inr(e.amt)+'</b><span class="mact">'+(e.k==='in'&&e.p?'<span class="small muted">from a spend</span>':'<button class="linkish small" id="me_'+e.id+'" data-m="edit" data-id="'+e.id+'">Edit</button><button class="linkish small" id="md_'+e.id+'" data-m="del" data-id="'+e.id+'">Delete</button>')+'</span></li>';
 }
@@ -1512,7 +1541,8 @@ function renderMoney(){
  $('mInWrap').hidden=!mOpen;
  var ins=mLive('in'),outs=mLive('out'),names=mNamesList();
  $('mIns').innerHTML=ins.length?'<ul class="mlist">'+ins.map(mRow).join('')+'</ul>':'<p class="muted small">Nothing added yet. Choose Add money below.</p>';
- $('mOuts').innerHTML=outs.length?'<ul class="mlist">'+outs.map(mRow).join('')+'</ul>':'<p class="muted small">No spending yet.</p>';
+ var sums=MCATS.map(function(c){return '<span class="catsum"><span class="small muted">'+c[1]+'</span><b class="num">'+inr(outs.filter(function(e){return mCat(e)===c[0]}).reduce(function(a,e){return a+e.amt},0))+'</b></span>'}).join('');
+ $('mOuts').innerHTML='<div class="catsums">'+sums+'</div>'+(outs.length?'<ul class="mlist">'+outs.map(mRow).join('')+'</ul>':'<p class="muted small">No spending yet.</p>');
  $('mNames').innerHTML=names.map(function(n){return '<option value="'+esc(n)+'"></option>'}).join('');
  $('mChips').innerHTML=names.map(function(n,i){return '<button type="button" class="chip" id="mn_'+i+'" data-m="name" data-name="'+esc(n)+'">'+esc(n)+'</button>'}).join('');
  var share=spent/N;
@@ -1525,37 +1555,39 @@ function renderMoney(){
 function mForm(){
  ['in','out'].forEach(function(k){$('mTab_'+k).setAttribute('aria-pressed',mMode===k)});
  $('mWhoLabel').textContent=mMode==='in'?'Who is adding':'Who paid';
- $('mNoteLabel').textContent=mMode==='in'?'Note (optional)':'What for';
+ $('mNoteLabel').textContent=mMode==='in'?'Note (optional)':'Description (optional)';
  $('mNote').placeholder=mMode==='in'?'UPI, cash':'Bus tickets, dinner, taxi';
+ $('mCatRow').hidden=mMode!=='out';
+ MCATS.forEach(function(c){$('mCat_'+c[0]).setAttribute('aria-pressed',mCatSel===c[0])});
  $('mPocketRow').hidden=mMode!=='out';
  $('mSubmit').textContent=mEdit?'Save changes':mMode==='in'?'Add money':'Save spending';
  $('mCancel').hidden=!mEdit;
 }
-function mReset(){mEdit=null;$('mAmt').value='';$('mNote').value='';$('mPocket').checked=false;$('mError').textContent=''}
+function mReset(){mEdit=null;mCatSel='';$('mAmt').value='';$('mNote').value='';$('mPocket').checked=false;$('mError').textContent=''}
 function mToast(text,undo){
  mUndo=undo;var t=$('toast');t.innerHTML='<span>'+esc(text)+'</span>'+(undo?'<button data-m="undo" id="mUndoBtn">Undo</button>':'');t.hidden=false;
  clearTimeout(mTimer);mTimer=setTimeout(function(){t.hidden=true},6000);
 }
 function mSubmitForm(){
  var who=mName($('mWho').value),amt=Math.round(Number($('mAmt').value)),note=$('mNote').value.trim(),pocket=mMode==='out'&&$('mPocket').checked,now=Date.now();
- var err=!who?'Enter a name.':!(amt>0&&amt<1e7)?'Enter an amount above zero.':mMode==='out'&&!note?'Say what it was for.':'';
+ var err=!who?'Enter a name.':!(amt>0&&amt<1e7)?'Enter an amount above zero.':mMode==='out'&&!mCatSel?'Choose what it was for.':'';
  if(err){$('mError').textContent=err;return}
  var before=JSON.stringify(money),editing=mEdit&&byId(money,mEdit);
  var e=editing||{id:mId(),k:mMode,t:now,p:'',del:0};
- e.k=mMode;e.who=who;e.amt=amt;e.note=note;e.u=now;e.del=0;
+ e.k=mMode;e.who=who;e.amt=amt;e.note=note;e.c=mMode==='out'?mCatSel:'';e.u=now;e.del=0;
  if(!editing)money.push(e);
  var partner=e.p?money.filter(function(x){return x.p===e.p&&x.id!==e.id})[0]:null;
  if(pocket){
   if(!e.p){e.p=mId()}
   if(!partner){partner={id:mId(),k:'in',t:e.t,p:e.p,del:0};money.push(partner)}
-  partner.who=who;partner.amt=amt;partner.note='Own pocket: '+note.slice(0,60);partner.u=now;partner.del=0;
+  partner.who=who;partner.amt=amt;partner.note='Own pocket: '+(note||mCatName(mCatSel)).slice(0,60);partner.u=now;partner.del=0;
  }else if(partner){partner.del=1;partner.u=now;e.p=''}
- var msg=editing?'Changes saved.':mMode==='in'?who+' added '+inr(amt)+'.':inr(amt)+' spent on '+note+'.';
+ var msg=editing?'Changes saved.':mMode==='in'?who+' added '+inr(amt)+'.':inr(amt)+' spent on '+mCatName(mCatSel).toLowerCase()+'.';
  mReset();mStore();renderMoney();mToast(msg,before);
 }
 /* sharing: the whole list travels inside the link, after the # sign */
 function mLink(){
- var rows=money.map(function(e){return [e.id,e.k,e.who,e.amt,e.note,e.t,e.u,e.del,e.p]});
+ var rows=money.map(function(e){return [e.id,e.k,e.who,e.amt,e.note,e.t,e.u,e.del,e.p,e.c]});
  var b=btoa(unescape(encodeURIComponent(JSON.stringify(rows)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
  return SITE+'#money:'+b;
 }
@@ -1563,13 +1595,13 @@ function mImport(text){
  var m=String(text).match(/#money:([A-Za-z0-9_-]+)/);
  if(!m)return -1;
  var list;
- try{list=JSON.parse(decodeURIComponent(escape(atob(m[1].replace(/-/g,'+').replace(/_/g,'/'))))).map(function(r){return {id:r[0],k:r[1],who:r[2],amt:r[3],note:r[4],t:r[5],u:r[6],del:r[7],p:r[8]}})}catch(e){return -1}
+ try{list=JSON.parse(decodeURIComponent(escape(atob(m[1].replace(/-/g,'+').replace(/_/g,'/'))))).map(function(r){return {id:r[0],k:r[1],who:r[2],amt:r[3],note:r[4],t:r[5],u:r[6],del:r[7],p:r[8],c:r[9]}})}catch(e){return -1}
  var changed=0;
  mClean(list).forEach(function(n){
   var i=-1;money.forEach(function(e,k){if(e.id===n.id)i=k});
   if(i<0){money.push(n);if(!n.del)changed++}else if(n.u>money[i].u){money[i]=n;changed++}
  });
- mStore();return changed;
+ mSeed();mStore();return changed;
 }
 function mFromHash(){
  if(location.hash.indexOf('#money:')!==0)return;
@@ -1584,9 +1616,10 @@ document.addEventListener('click',function(ev){
  var a=b.dataset.m,e=b.dataset.id?byId(money,b.dataset.id):null;
  if(a==='mode'){mReset();mMode=b.dataset.k;mForm()}
  else if(a==='toggle'){mOpen=!mOpen;renderMoney()}
+ else if(a==='cat'){mCatSel=b.dataset.c;$('mError').textContent='';mForm();if(!$('mAmt').value)$('mAmt').focus()}
  else if(a==='name'){$('mWho').value=b.dataset.name;$('mAmt').focus()}
  else if(a==='cancel'){mReset();mForm()}
- else if(a==='edit'&&e){mEdit=e.id;mMode=e.k;$('mWho').value=e.who;$('mAmt').value=e.amt;$('mNote').value=e.note;$('mPocket').checked=!!e.p;mForm();$('mFormEl').scrollIntoView({behavior:'smooth',block:'center'})}
+ else if(a==='edit'&&e){mEdit=e.id;mMode=e.k;mCatSel=e.k==='out'?mCat(e):'';$('mWho').value=e.who;$('mAmt').value=e.amt;$('mNote').value=e.note;$('mPocket').checked=!!e.p;mForm();$('mFormEl').scrollIntoView({behavior:'smooth',block:'center'})}
  else if(a==='del'&&e){
   var before=JSON.stringify(money),now=Date.now();
   money.forEach(function(x){if(x.id===e.id||e.p&&x.p===e.p){x.del=1;x.u=now}});
@@ -1604,6 +1637,7 @@ document.addEventListener('click',function(ev){
  else if(a==='paste'){var n=mImport($('mPaste').value);$('mShareNote').textContent=n<0?'Paste the whole update link first.':n?n+' updated.':'Already up to date.';if(n>=0)$('mPaste').value='';renderMoney()}
 });
 window.addEventListener('hashchange',mFromHash);
+mSeed();
 window.addEventListener('hashchange',show);
 try{theme(localStorage.getItem('kasol-theme'))}catch(e){}
 flags();show();mFromHash();connect();refreshWx();
