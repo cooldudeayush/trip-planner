@@ -316,6 +316,27 @@ svg.map g[data-open]{cursor:pointer}
 .guide{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-bottom:12px}
 .guide p{margin-top:6px}
 @media (max-width:640px){.crow{grid-template-columns:minmax(0,1fr) auto}.crow>span:last-child{grid-column:1/-1}.guidepics{aspect-ratio:4/3}}
+
+.mbal{font:800 clamp(34px,10vw,48px) var(--display);line-height:1.1;margin:2px 0}
+.balcard{text-align:center;align-items:center}
+.balcard .row{justify-content:center}
+#mInWrap{text-align:left;margin-top:10px}
+.mtabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.mtabs .btn{min-height:46px;font-size:15px}
+.mtabs .btn[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+#mFormEl{display:flex;flex-direction:column;gap:10px}
+#mFormEl label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:700;color:var(--muted)}
+#mFormEl input[type=number]{width:100%;text-align:left;font-size:20px}
+#mFormEl label.pocket{flex-direction:row;align-items:flex-start;gap:10px;font-weight:500}
+#mFormEl .pocket input{width:19px;height:19px;accent-color:var(--accent);flex:none}
+.mlist{list-style:none;margin:0;padding:0}
+.mlist li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}
+.mlist li:first-child{border-top:0}
+.mmain{display:flex;flex-direction:column;overflow-wrap:anywhere}
+.mact{grid-column:1/-1;display:flex;gap:16px}
+.plus{color:var(--accent)}
+.minus{color:var(--bad)}
+@media (max-width:760px){.bottom a{font-size:10.5px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -431,6 +452,45 @@ svg.map g[data-open]{cursor:pointer}
     <h2>Checklist</h2>
     <div id="checkList"></div>
   </section>
+  <section id="v-money" hidden>
+    <h2>Group money</h2>
+    <div class="card balcard">
+      <span class="small muted">Balance left</span>
+      <div id="mBal" class="mbal num"></div>
+      <span class="small muted" id="mSub"></span>
+      <div class="row" style="margin-top:10px"><button class="btn" id="mToggle" data-m="toggle"></button></div>
+      <div id="mInWrap" hidden><div id="mIns"></div></div>
+    </div>
+    <div class="card" style="margin-top:14px">
+      <div class="mtabs">
+        <button type="button" class="btn" id="mTab_out" data-m="mode" data-k="out">− Spent</button>
+        <button type="button" class="btn" id="mTab_in" data-m="mode" data-k="in">+ Add money</button>
+      </div>
+      <form id="mFormEl" novalidate>
+        <label><span id="mWhoLabel">Who paid</span><input type="text" id="mWho" list="mNames" maxlength="30" autocomplete="off" placeholder="Name"></label>
+        <datalist id="mNames"></datalist>
+        <div class="chips" id="mChips"></div>
+        <label><span>How much (₹)</span><input type="number" id="mAmt" inputmode="numeric" min="1" step="1" placeholder="0"></label>
+        <label><span id="mNoteLabel">What for</span><input type="text" id="mNote" maxlength="80" autocomplete="off"></label>
+        <label class="pocket" id="mPocketRow"><input type="checkbox" id="mPocket"><span>Paid from own pocket, not from the group balance</span></label>
+        <p class="issue" id="mError" role="alert"></p>
+        <div class="row"><button class="btn primary" id="mSubmit" type="submit"></button><button type="button" class="btn" id="mCancel" data-m="cancel" hidden>Cancel</button></div>
+      </form>
+    </div>
+    <h2>Spending</h2>
+    <div class="card" id="mOuts"></div>
+    <h2>Who owes what</h2>
+    <div class="card" id="mPeople"></div>
+    <h2>Keep everyone updated</h2>
+    <div class="card">
+      <p class="small">Entries are saved on this phone only. Send the update to the group, and each friend taps the link to add it to theirs. It works best if one person keeps the accounts.</p>
+      <div class="row" style="margin:10px 0"><a class="btn primary" data-m="wa" id="mWa" href="https://wa.me/" target="_blank" rel="noopener">Send on WhatsApp</a><button class="btn" data-m="copy" id="mCopy">Copy update link</button></div>
+      <div class="row"><input type="text" id="mPaste" placeholder="Or paste an update link here" aria-label="Paste an update link" style="flex:1;min-width:180px"><button class="btn" data-m="paste" id="mPasteBtn">Add it</button></div>
+      <p class="small muted" id="mShareNote" role="status"></p>
+      <p class="small muted" id="mSaveNote"></p>
+    </div>
+  </section>
+
 </main>
 
 <nav class="tabs bottom" aria-label="Sections"></nav>
@@ -771,8 +831,8 @@ function copy(text){
 }
 
 /* ---------- shell ---------- */
-var VIEWS=[['trip','Trip','M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z'],['plan','Plan','M4 6h16v14H4zM4 10h16M8 3v4M16 3v4M12 13v4M10 15h4'],['places','Places','M12 21s-7-6.2-7-11.500a7 7 0 0 1 14 0C19 14.800 12 21 12 21zM12 12a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5z'],['stay','Stay','M3 19V5M3 15h18v4M21 15v-3a3 3 0 0 0-3-3h-7v6M7 12a1.800 1.800 0 1 0 0-3.600 1.800 1.800 0 0 0 0 3.600z'],['checklist','Checklist','M9 6h12M9 12h12M9 18h12M3 6l1.500 1.500L7 5M3 12l1.500 1.500L7 11M3 18l1.500 1.500L7 17']];
-var RENDER={trip:renderTrip,plan:renderPlan,places:renderPlaces,stay:renderStay,checklist:renderChecklist};
+var VIEWS=[['trip','Trip','M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z'],['plan','Plan','M4 6h16v14H4zM4 10h16M8 3v4M16 3v4M12 13v4M10 15h4'],['places','Places','M12 21s-7-6.2-7-11.500a7 7 0 0 1 14 0C19 14.800 12 21 12 21zM12 12a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5z'],['stay','Stay','M3 19V5M3 15h18v4M21 15v-3a3 3 0 0 0-3-3h-7v6M7 12a1.800 1.800 0 1 0 0-3.600 1.800 1.800 0 0 0 0 3.600z'],['money','Money','M3 7h16a2 2 0 0 1 2 2v9a1 1 0 0 1-1 1H5a2 2 0 0 1-2-2zM3 7l12-3v3M17 13.500h.010'],['checklist','Checklist','M9 6h12M9 12h12M9 18h12M3 6l1.500 1.500L7 5M3 12l1.500 1.500L7 11M3 18l1.500 1.500L7 17']];
+var RENDER={trip:renderTrip,plan:renderPlan,places:renderPlaces,stay:renderStay,checklist:renderChecklist,money:renderMoney};
 function render(){
  var focus=document.activeElement&&document.activeElement.id;
  RENDER[ui.view]();
@@ -1419,9 +1479,134 @@ function renderTrip(){
  $('budget').innerHTML='<div class="row between" style="margin-bottom:10px"><span class="price">'+inr(t)+'</span><span class="small muted">per person</span></div><div class="stacked">'+rows.map(function(r){return '<i style="width:'+(r[1]/t*100)+'%;background:'+r[2]+'"></i>'}).join('')+'</div><ul class="legend">'+rows.map(function(r){return '<li><span class="dot" style="background:'+r[2]+'"></span>'+r[0]+'<b>'+inr(r[1])+'</b></li>'}).join('')+'</ul>';
  ['food','spare'].forEach(function(k){if(document.activeElement!==$(k))$(k).value=st[k]});
 }
+
+/* ---------- group money: what was put in, what was spent ---------- */
+var MKEY='trip-money-v1';
+var money=[],mMode='out',mEdit=null,mOpen=false,mUndo=null,mTimer=null;
+try{money=mClean(JSON.parse(localStorage.getItem(MKEY))||[])}catch(e){money=[]}
+function mClean(list){
+ if(!Array.isArray(list))return [];
+ return list.slice(0,1000).filter(function(e){return e&&/^[a-z0-9]{4,24}$/.test(e.id)&&(e.k==='in'||e.k==='out')&&Number(e.amt)>0&&Number(e.amt)<1e7}).map(function(e){
+  return {id:e.id,k:e.k,who:String(e.who||'').slice(0,30),amt:Math.round(Number(e.amt)),note:String(e.note||'').slice(0,80),t:Number(e.t)||0,u:Number(e.u)||0,del:e.del?1:0,p:/^[a-z0-9]{4,24}$/.test(e.p)?e.p:''};
+ });
+}
+function mStore(){try{localStorage.setItem(MKEY,JSON.stringify(money))}catch(e){$('mSaveNote').textContent='This browser is not saving. Copy the update link before closing.'}}
+function mId(){return Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-4)}
+function mLive(k){return money.filter(function(e){return !e.del&&(!k||e.k===k)}).sort(function(a,b){return b.t-a.t})}
+function mSum(k){return mLive(k).reduce(function(a,e){return a+e.amt},0)}
+function mNamesList(){var seen={},out=[];mLive().forEach(function(e){var key=e.who.toLowerCase();if(!seen[key]){seen[key]=1;out.push(e.who)}});return out}
+function mName(v){var n=v.trim().replace(/\s+/g,' ');var known=mNamesList().filter(function(x){return x.toLowerCase()===n.toLowerCase()})[0];return known||n.charAt(0).toUpperCase()+n.slice(1)}
+function mWhen(t){var d=new Date(t);return d.getDate()+' '+MONTH[d.getMonth()]+', '+pad(d.getHours())+':'+pad(d.getMinutes())}
+function mRow(e){
+ var title=e.k==='out'?e.note:e.who+' added';
+ var sub=e.k==='out'?e.who+' paid · '+mWhen(e.t)+(e.p?' · own pocket':''):mWhen(e.t)+(e.note?' · '+e.note:'');
+ return '<li><span class="mmain"><b>'+esc(title)+'</b><span class="small muted">'+esc(sub)+'</span></span><b class="num '+(e.k==='in'?'plus':'minus')+'">'+(e.k==='in'?'+':'−')+inr(e.amt)+'</b><span class="mact">'+(e.k==='in'&&e.p?'<span class="small muted">from a spend</span>':'<button class="linkish small" id="me_'+e.id+'" data-m="edit" data-id="'+e.id+'">Edit</button><button class="linkish small" id="md_'+e.id+'" data-m="del" data-id="'+e.id+'">Delete</button>')+'</span></li>';
+}
+function renderMoney(){
+ var added=mSum('in'),spent=mSum('out'),bal=added-spent;
+ $('mBal').textContent=(bal<0?'−':'')+inr(Math.abs(bal));
+ $('mBal').className='mbal num'+(bal<0?' minus':'');
+ $('mSub').textContent=bal<0?'Spent more than was added. Add money to cover it.':'Added '+inr(added)+' · Spent '+inr(spent);
+ $('mToggle').textContent=mOpen?'Hide who added':'See who added';
+ $('mToggle').setAttribute('aria-expanded',mOpen);
+ $('mInWrap').hidden=!mOpen;
+ var ins=mLive('in'),outs=mLive('out'),names=mNamesList();
+ $('mIns').innerHTML=ins.length?'<ul class="mlist">'+ins.map(mRow).join('')+'</ul>':'<p class="muted small">Nothing added yet. Choose Add money below.</p>';
+ $('mOuts').innerHTML=outs.length?'<ul class="mlist">'+outs.map(mRow).join('')+'</ul>':'<p class="muted small">No spending yet.</p>';
+ $('mNames').innerHTML=names.map(function(n){return '<option value="'+esc(n)+'"></option>'}).join('');
+ $('mChips').innerHTML=names.map(function(n,i){return '<button type="button" class="chip" id="mn_'+i+'" data-m="name" data-name="'+esc(n)+'">'+esc(n)+'</button>'}).join('');
+ var share=spent/N;
+ $('mPeople').innerHTML=names.length?'<p class="small muted">Spending split equally between '+N+' people: '+inr(share)+' each.</p><ul class="mlist">'+names.map(function(n){
+  var put=ins.filter(function(e){return e.who===n}).reduce(function(a,e){return a+e.amt},0),d=put-share;
+  return '<li><span class="mmain"><b>'+esc(n)+'</b><span class="small muted">put in '+inr(put)+'</span></span><b class="num '+(d<-0.5?'minus':'plus')+'">'+(Math.abs(d)<0.5?'Settled':d>0?'gets back '+inr(d):'owes '+inr(-d))+'</b></li>';
+ }).join('')+'</ul>':'<p class="muted small">Names appear here once money is added or spent.</p>';
+ mForm();
+}
+function mForm(){
+ ['in','out'].forEach(function(k){$('mTab_'+k).setAttribute('aria-pressed',mMode===k)});
+ $('mWhoLabel').textContent=mMode==='in'?'Who is adding':'Who paid';
+ $('mNoteLabel').textContent=mMode==='in'?'Note (optional)':'What for';
+ $('mNote').placeholder=mMode==='in'?'UPI, cash':'Bus tickets, dinner, taxi';
+ $('mPocketRow').hidden=mMode!=='out';
+ $('mSubmit').textContent=mEdit?'Save changes':mMode==='in'?'Add money':'Save spending';
+ $('mCancel').hidden=!mEdit;
+}
+function mReset(){mEdit=null;$('mAmt').value='';$('mNote').value='';$('mPocket').checked=false;$('mError').textContent=''}
+function mToast(text,undo){
+ mUndo=undo;var t=$('toast');t.innerHTML='<span>'+esc(text)+'</span>'+(undo?'<button data-m="undo" id="mUndoBtn">Undo</button>':'');t.hidden=false;
+ clearTimeout(mTimer);mTimer=setTimeout(function(){t.hidden=true},6000);
+}
+function mSubmitForm(){
+ var who=mName($('mWho').value),amt=Math.round(Number($('mAmt').value)),note=$('mNote').value.trim(),pocket=mMode==='out'&&$('mPocket').checked,now=Date.now();
+ var err=!who?'Enter a name.':!(amt>0&&amt<1e7)?'Enter an amount above zero.':mMode==='out'&&!note?'Say what it was for.':'';
+ if(err){$('mError').textContent=err;return}
+ var before=JSON.stringify(money),editing=mEdit&&byId(money,mEdit);
+ var e=editing||{id:mId(),k:mMode,t:now,p:'',del:0};
+ e.k=mMode;e.who=who;e.amt=amt;e.note=note;e.u=now;e.del=0;
+ if(!editing)money.push(e);
+ var partner=e.p?money.filter(function(x){return x.p===e.p&&x.id!==e.id})[0]:null;
+ if(pocket){
+  if(!e.p){e.p=mId()}
+  if(!partner){partner={id:mId(),k:'in',t:e.t,p:e.p,del:0};money.push(partner)}
+  partner.who=who;partner.amt=amt;partner.note='Own pocket: '+note.slice(0,60);partner.u=now;partner.del=0;
+ }else if(partner){partner.del=1;partner.u=now;e.p=''}
+ var msg=editing?'Changes saved.':mMode==='in'?who+' added '+inr(amt)+'.':inr(amt)+' spent on '+note+'.';
+ mReset();mStore();renderMoney();mToast(msg,before);
+}
+/* sharing: the whole list travels inside the link, after the # sign */
+function mLink(){
+ var rows=money.map(function(e){return [e.id,e.k,e.who,e.amt,e.note,e.t,e.u,e.del,e.p]});
+ var b=btoa(unescape(encodeURIComponent(JSON.stringify(rows)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+ return SITE+'#money:'+b;
+}
+function mImport(text){
+ var m=String(text).match(/#money:([A-Za-z0-9_-]+)/);
+ if(!m)return -1;
+ var list;
+ try{list=JSON.parse(decodeURIComponent(escape(atob(m[1].replace(/-/g,'+').replace(/_/g,'/'))))).map(function(r){return {id:r[0],k:r[1],who:r[2],amt:r[3],note:r[4],t:r[5],u:r[6],del:r[7],p:r[8]}})}catch(e){return -1}
+ var changed=0;
+ mClean(list).forEach(function(n){
+  var i=-1;money.forEach(function(e,k){if(e.id===n.id)i=k});
+  if(i<0){money.push(n);if(!n.del)changed++}else if(n.u>money[i].u){money[i]=n;changed++}
+ });
+ mStore();return changed;
+}
+function mFromHash(){
+ if(location.hash.indexOf('#money:')!==0)return;
+ var n=mImport(location.hash);
+ try{history.replaceState(null,'',location.pathname+location.search+'#money')}catch(e){location.hash='money'}
+ show();
+ mToast(n<0?'That update link could not be read.':n?n+(n>1?' entries':' entry')+' updated from the link.':'Already up to date.',null);
+}
+document.addEventListener('submit',function(e){if(e.target.id==='mFormEl'){e.preventDefault();mSubmitForm()}});
+document.addEventListener('click',function(ev){
+ var b=ev.target.closest('[data-m]');if(!b)return;
+ var a=b.dataset.m,e=b.dataset.id?byId(money,b.dataset.id):null;
+ if(a==='mode'){mReset();mMode=b.dataset.k;mForm()}
+ else if(a==='toggle'){mOpen=!mOpen;renderMoney()}
+ else if(a==='name'){$('mWho').value=b.dataset.name;$('mAmt').focus()}
+ else if(a==='cancel'){mReset();mForm()}
+ else if(a==='edit'&&e){mEdit=e.id;mMode=e.k;$('mWho').value=e.who;$('mAmt').value=e.amt;$('mNote').value=e.note;$('mPocket').checked=!!e.p;mForm();$('mFormEl').scrollIntoView({behavior:'smooth',block:'center'})}
+ else if(a==='del'&&e){
+  var before=JSON.stringify(money),now=Date.now();
+  money.forEach(function(x){if(x.id===e.id||e.p&&x.p===e.p){x.del=1;x.u=now}});
+  if(mEdit===e.id)mReset();
+  mStore();renderMoney();mToast('Entry deleted.',before);
+ }
+ else if(a==='undo'&&mUndo){var old=mClean(JSON.parse(mUndo)),t=Date.now(),keep={};old.forEach(function(x){keep[x.id]=x});
+  money=money.map(function(x){var o=keep[x.id];if(!o){x.del=1;x.u=t;return x}if(JSON.stringify(o)!==JSON.stringify(x))o.u=t;return o});
+  mUndo=null;$('toast').hidden=true;mStore();renderMoney()}
+ else if(a==='wa'){b.href='https://wa.me/?text='+encodeURIComponent('Trip money update: balance '+inr(mSum('in')-mSum('out'))+'. Tap to add it to your phone:\n'+mLink())}
+ else if(a==='copy'){
+  var link=mLink(),fail=function(){$('mPaste').value=link;$('mPaste').select();$('mShareNote').textContent='Select the text in the box and copy it.'};
+  try{navigator.clipboard.writeText(link).then(function(){$('mShareNote').textContent='Update link copied.'},fail)}catch(x){fail()}
+ }
+ else if(a==='paste'){var n=mImport($('mPaste').value);$('mShareNote').textContent=n<0?'Paste the whole update link first.':n?n+' updated.':'Already up to date.';if(n>=0)$('mPaste').value='';renderMoney()}
+});
+window.addEventListener('hashchange',mFromHash);
 window.addEventListener('hashchange',show);
 try{theme(localStorage.getItem('kasol-theme'))}catch(e){}
-flags();show();connect();refreshWx();
+flags();show();mFromHash();connect();refreshWx();
 })();
 </script>
 </body>
