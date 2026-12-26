@@ -1544,10 +1544,10 @@ function mRow(e){
  return '<li><span class="mmain"><b>'+esc(title)+'</b><span class="small muted">'+esc(sub)+'</span></span><b class="num '+(e.k==='in'?'plus':'minus')+'">'+(e.k==='in'?'+':'−')+inr(e.amt)+'</b><span class="mact">'+(e.k==='in'&&e.p?'<span class="small muted">from a spend</span>':'<button class="linkish small" id="me_'+e.id+'" data-m="edit" data-id="'+e.id+'">Edit</button><button class="linkish small" id="md_'+e.id+'" data-m="del" data-id="'+e.id+'">Delete</button>')+'</span></li>';
 }
 function renderMoney(){
- var added=mSum('in'),spent=mSum('out'),bal=added-spent;
+ var added=mSum('in'),spent=mSum('out'),cc=mCalc(),bal=cc.tre?cc.cash:added-spent;
  $('mBal').textContent=(bal<0?'−':'')+inr(Math.abs(bal));
  $('mBal').className='mbal num'+(bal<0?' minus':'');
- $('mSub').textContent=bal<0?'Spent more than was added. Add money to cover it.':'Added '+inr(added)+' · Spent '+inr(spent);
+ $('mSub').textContent=cc.tre?'Cash collected '+inr(cc.F)+' · Spent '+inr(cc.S)+' in all'+(bal<0?'. The cash ran out, so '+cc.tre+' paid '+inr(-bal)+' from own pocket.':'')+(cc.others>0?' '+inr(cc.others)+' was paid by others from their own pocket.':''):bal<0?'Spent more than was added. Add money to cover it.':'Added '+inr(added)+' · Spent '+inr(spent);
  $('mToggle').textContent=mOpen?'Hide who added':'See who added';
  $('mToggle').setAttribute('aria-expanded',mOpen);
  $('mInWrap').hidden=!mOpen;
@@ -1624,6 +1624,8 @@ function mFromHash(){
 
 /* ---------- settle up: what each person put in and paid, and who owes whom ---------- */
 var sPerson='';
+/* Vicky collected everyone's cash. Bills Vicky paid come out of it; bills anyone else paid were their own money. */
+var MTREAS='Vicky';
 /* Rules: everyone's share is the total spent divided equally. A person's money is what they put in the
    group fund plus the bills they paid from their own pocket. The fund pays bills first; any bills past the
    fund count as paid from the payers' own pockets, in proportion to what each paid. */
@@ -1637,9 +1639,9 @@ function mCalc(){
  });
  var list=names.map(function(n){return by[n.toLowerCase()]}),F=0,B=0,O=0;
  list.forEach(function(p){F+=p.invest;B+=p.fundBills;O+=p.pocket});
- var X=Math.max(0,B-F),S=B+O,cnt=Math.max(N,list.length),share=S/cnt;
+ var T=list.filter(function(p){return p.n===MTREAS})[0],X=Math.max(0,B-F),S=B+O,cnt=Math.max(N,list.length),share=S/cnt;
  list.forEach(function(p){
-  p.extra=B>0?p.fundBills*X/B:0;
+  p.extra=T?(p===T?Math.max(0,T.fundBills-F):p.fundBills):(B>0?p.fundBills*X/B:0);
   p.own=p.pocket+p.extra;
   p.paid=p.pocket+p.fundBills;
   p.put=p.invest+p.own;
@@ -1655,7 +1657,7 @@ function mCalc(){
   if(db[i].v<0.5)i++;
   if(cr[j].v<0.5)j++;
  }
- return {list:list,F:F,S:S,B:B,share:share,cnt:cnt,pays:pays,back:cr.slice(j).filter(function(x){return x.v>=0.5}),fundLeft:Math.max(0,F-B)};
+ return {list:list,F:F,S:S,B:B,share:share,cnt:cnt,pays:pays,back:cr.slice(j).filter(function(x){return x.v>=0.5}),fundLeft:T?Math.max(0,F-T.fundBills):Math.max(0,F-B),tre:T?T.n:'',cash:T?F-T.fundBills:F-B,others:T?B-T.fundBills:0};
 }
 function sResult(p){var d=Math.round(p.net);return d===0?'Settled':d>0?'gets '+inr(d):'owes '+inr(-d)}
 function sText(){
@@ -1671,7 +1673,7 @@ function renderSettle(){
  var warn=stray.length?'<p class="small issue">'+esc(stray.map(function(p){return p.n}).join(', '))+(stray.length>1?' are':' is')+' not one of the six names. If that is a typo, edit those entries on the Money page.</p>':'';
  if(!c.S&&!c.F){$('sBody').innerHTML=chips+'<div class="card"><p class="muted">Nothing to settle yet. Add the money put in and the bills on the Money page.</p><div class="row" style="margin-top:10px"><a class="btn primary" href="#money">Go to Money</a></div></div>';return}
  if(!me){
-  h=chips+warn+'<div class="card"><div class="sgrid"><span class="catsum"><span class="small muted">Total spent</span><b class="num">'+inr(c.S)+'</b></span><span class="catsum"><span class="small muted">Equal share each</span><b class="num">'+inr(c.share)+'</b></span><span class="catsum"><span class="small muted">Put in the fund</span><b class="num">'+inr(c.F)+'</b></span><span class="catsum"><span class="small muted">Fund left</span><b class="num">'+inr(c.fundLeft)+'</b></span></div></div>'
+  h=chips+warn+'<div class="card"><div class="sgrid"><span class="catsum"><span class="small muted">Total spent</span><b class="num">'+inr(c.S)+'</b></span><span class="catsum"><span class="small muted">Equal share each</span><b class="num">'+inr(c.share)+'</b></span><span class="catsum"><span class="small muted">Put in the fund</span><b class="num">'+inr(c.F)+'</b></span><span class="catsum"><span class="small muted">Cash left</span><b class="num">'+inr(c.fundLeft)+'</b></span></div></div>'
   +'<h2>Who pays whom</h2><div class="card">'+(c.pays.length||c.back.length?sPays(c.pays.map(function(x){return '<li><span class="mmain"><b>'+esc(x.from)+' pays '+esc(x.to)+'</b></span><b class="num">'+inr(x.amt)+'</b></li>'}).concat(c.back.map(function(x){return '<li><span class="mmain"><b>'+esc(x.n)+' gets back</b><span class="small muted">from the unspent fund</span></span><b class="num plus">'+inr(x.v)+'</b></li>'}))):'<p class="muted">Everyone is settled.</p>')+'<div class="row" style="margin-top:10px"><a class="btn" data-m="swa" id="sWa" href="https://wa.me/" target="_blank" rel="noopener">Send on WhatsApp</a></div></div>'
   +'<h2>Each person</h2><div class="card"><ul class="mlist">'+c.list.map(function(p,i){return '<li><button type="button" class="rowbtn" id="spr_'+i+'" data-m="sp" data-name="'+esc(p.n)+'"><b>'+esc(p.n)+'</b><span class="small muted">put in '+inr(p.invest)+' · paid bills '+inr(p.paid)+'</span></button><b class="num '+(p.net<-0.5?'minus':'plus')+'">'+sResult(p)+'</b></li>'}).join('')+'</ul></div>';
  }else{
@@ -1680,13 +1682,13 @@ function renderSettle(){
   +'<h2>What to do</h2><div class="card">'+(out.length||inn.length||back?sPays(out.map(function(x){return '<li><span class="mmain"><b>Pay '+esc(x.to)+'</b></span><b class="num minus">'+inr(x.amt)+'</b></li>'}).concat(inn.map(function(x){return '<li><span class="mmain"><b>Gets from '+esc(x.from)+'</b></span><b class="num plus">'+inr(x.amt)+'</b></li>'}),back?['<li><span class="mmain"><b>Gets back</b><span class="small muted">from the unspent fund</span></span><b class="num plus">'+inr(back.v)+'</b></li>']:[])):'<p class="muted">Nothing to pay or collect.</p>')+'</div>'
   +'<h2>How it adds up</h2><div class="card"><ul class="mlist">'
   +'<li><span class="mmain"><b>Put in the group fund</b></span><b class="num">'+inr(me.invest)+'</b></li>'
-  +'<li><span class="mmain"><b>Bills paid from own pocket</b>'+(me.extra>0.5?'<span class="small muted">includes '+inr(me.extra)+' of bills that went past the fund</span>':'')+'</span><b class="num">'+inr(me.own)+'</b></li>'
+  +'<li><span class="mmain"><b>Bills paid from own pocket</b>'+(me.extra>0.5?(c.tre?(c.tre===me.n?'<span class="small muted">after the group cash ran out</span>':''):'<span class="small muted">includes '+inr(me.extra)+' of bills that went past the fund</span>'):'')+'</span><b class="num">'+inr(me.own)+'</b></li>'
   +'<li><span class="mmain"><b>Total put in</b></span><b class="num">'+inr(me.put)+'</b></li>'
   +'<li><span class="mmain"><b>Equal share of the trip</b><span class="small muted">'+inr(c.S)+' ÷ '+c.cnt+'</span></span><b class="num minus">−'+inr(c.share)+'</b></li>'
   +'<li><span class="mmain"><b>'+(d===0?'Settled':d>0?'Gets back':'Owes')+'</b></span><b class="num '+(d<0?'minus':'plus')+'">'+inr(Math.abs(d))+'</b></li></ul></div>'
   +'<h2>Bills '+esc(me.n)+' paid</h2><div class="card">'+(me.bills.length?'<ul class="mlist">'+me.bills.map(function(e){return '<li><span class="mmain"><b>'+esc(mCatName(mCat(e))+(e.note?' · '+e.note:''))+'</b><span class="small muted">'+mWhen(e.t)+(e.p?' · own pocket':'')+'</span></span><b class="num">'+inr(e.amt)+'</b></li>'}).join('')+'</ul>':'<p class="muted">No bills paid by '+esc(me.n)+'.</p>')+'</div>';
  }
- h+='<p class="small muted" style="margin-top:14px">How this is worked out: the equal share is everything spent divided by '+c.cnt+'. A person\'s money is what they put in the fund plus bills they paid from their own pocket. The fund pays bills first; bills past the fund count as paid by whoever paid them.</p>';
+ h+='<p class="small muted" style="margin-top:14px">How this is worked out: the equal share is everything spent divided by '+c.cnt+'. A person\'s money is what they put in the fund plus bills they paid from their own pocket.'+(c.tre?' '+esc(c.tre)+' collected the group cash, so bills '+esc(c.tre)+' paid come out of it, and bills anyone else paid are their own money.':' The fund pays bills first; bills past the fund count as paid by whoever paid them.')+'</p>';
  $('sBody').innerHTML=h;
 }
 document.addEventListener('submit',function(e){if(e.target.id==='mFormEl'){e.preventDefault();mSubmitForm()}});
@@ -1710,7 +1712,7 @@ document.addEventListener('click',function(ev){
  else if(a==='undo'&&mUndo){var old=mClean(JSON.parse(mUndo)),t=Date.now(),keep={};old.forEach(function(x){keep[x.id]=x});
   money=money.map(function(x){var o=keep[x.id];if(!o){x.del=1;x.u=t;return x}if(JSON.stringify(o)!==JSON.stringify(x))o.u=t;return o});
   mUndo=null;$('toast').hidden=true;mStore();renderMoney()}
- else if(a==='wa'){b.href='https://wa.me/?text='+encodeURIComponent('Trip money update: balance '+inr(mSum('in')-mSum('out'))+'. Tap to add it to your phone:\n'+mLink())}
+ else if(a==='wa'){b.href='https://wa.me/?text='+encodeURIComponent('Trip money update: '+inr(mSum('out'))+' spent. Tap to add it to your phone:\n'+mLink())}
  else if(a==='copy'){
   var link=mLink(),fail=function(){$('mPaste').value=link;$('mPaste').select();$('mShareNote').textContent='Select the text in the box and copy it.'};
   try{navigator.clipboard.writeText(link).then(function(){$('mShareNote').textContent='Update link copied.'},fail)}catch(x){fail()}
