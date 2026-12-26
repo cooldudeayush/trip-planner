@@ -340,6 +340,10 @@ svg.map g[data-open]{cursor:pointer}
 .mlist li:first-child{border-top:0}
 .mmain{display:flex;flex-direction:column;overflow-wrap:anywhere}
 .mact{grid-column:1/-1;display:flex;gap:16px}
+.rowbtn{background:none;border:0;padding:0;font:inherit;color:inherit;text-align:left;display:flex;flex-direction:column;cursor:pointer;min-height:44px;justify-content:center}
+.rowbtn:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+.chips.wrap{flex-wrap:wrap;overflow:visible;margin-bottom:14px}
+.sgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .plus{color:var(--accent)}
 .minus{color:var(--bad)}
 @media (max-width:760px){.bottom a{font-size:10.5px}}
@@ -464,7 +468,7 @@ svg.map g[data-open]{cursor:pointer}
       <span class="small muted">Balance left</span>
       <div id="mBal" class="mbal num"></div>
       <span class="small muted" id="mSub"></span>
-      <div class="row" style="margin-top:10px"><button class="btn" id="mToggle" data-m="toggle"></button></div>
+      <div class="row" style="margin-top:10px"><button class="btn" id="mToggle" data-m="toggle"></button><a class="btn primary" href="#settle">Settle up</a></div>
       <div id="mInWrap" hidden><div id="mIns"></div></div>
     </div>
     <div class="card" style="margin-top:14px">
@@ -496,6 +500,12 @@ svg.map g[data-open]{cursor:pointer}
       <p class="small muted" id="mShareNote" role="status"></p>
       <p class="small muted" id="mSaveNote"></p>
     </div>
+  </section>
+
+  <section id="v-settle" hidden>
+    <h2>Settle up</h2>
+    <p class="small muted" style="margin:-6px 0 12px"><a href="#money">&larr; Back to Money</a> &middot; tap a name to see their page.</p>
+    <div id="sBody"></div>
   </section>
 
 </main>
@@ -838,8 +848,8 @@ function copy(text){
 }
 
 /* ---------- shell ---------- */
-var VIEWS=[['trip','Trip','M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z'],['plan','Plan','M4 6h16v14H4zM4 10h16M8 3v4M16 3v4M12 13v4M10 15h4'],['places','Places','M12 21s-7-6.2-7-11.500a7 7 0 0 1 14 0C19 14.800 12 21 12 21zM12 12a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5z'],['stay','Stay','M3 19V5M3 15h18v4M21 15v-3a3 3 0 0 0-3-3h-7v6M7 12a1.800 1.800 0 1 0 0-3.600 1.800 1.800 0 0 0 0 3.600z'],['money','Money','M3 7h16a2 2 0 0 1 2 2v9a1 1 0 0 1-1 1H5a2 2 0 0 1-2-2zM3 7l12-3v3M17 13.500h.010'],['checklist','Checklist','M9 6h12M9 12h12M9 18h12M3 6l1.500 1.500L7 5M3 12l1.500 1.500L7 11M3 18l1.500 1.500L7 17']];
-var RENDER={trip:renderTrip,plan:renderPlan,places:renderPlaces,stay:renderStay,checklist:renderChecklist,money:renderMoney};
+var VIEWS=[['trip','Trip','M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z'],['plan','Plan','M4 6h16v14H4zM4 10h16M8 3v4M16 3v4M12 13v4M10 15h4'],['places','Places','M12 21s-7-6.2-7-11.500a7 7 0 0 1 14 0C19 14.800 12 21 12 21zM12 12a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5z'],['stay','Stay','M3 19V5M3 15h18v4M21 15v-3a3 3 0 0 0-3-3h-7v6M7 12a1.800 1.800 0 1 0 0-3.600 1.800 1.800 0 0 0 0 3.600z'],['money','Money','M3 7h16a2 2 0 0 1 2 2v9a1 1 0 0 1-1 1H5a2 2 0 0 1-2-2zM3 7l12-3v3M17 13.500h.010'],['settle','Settle','M4 12h16'],['checklist','Checklist','M9 6h12M9 12h12M9 18h12M3 6l1.500 1.500L7 5M3 12l1.500 1.500L7 11M3 18l1.500 1.500L7 17']];
+var RENDER={trip:renderTrip,plan:renderPlan,places:renderPlaces,stay:renderStay,checklist:renderChecklist,money:renderMoney,settle:renderSettle};
 function render(){
  var focus=document.activeElement&&document.activeElement.id;
  RENDER[ui.view]();
@@ -852,7 +862,7 @@ function show(){
  if(!RENDER[v])v='trip';
  ui.view=v;
  VIEWS.forEach(function(x){$('v-'+x[0]).hidden=x[0]!==v});
- document.querySelectorAll('.tabs a').forEach(function(a){if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ document.querySelectorAll('.tabs a').forEach(function(a){if(a.getAttribute('href')==='#'+(v==='settle'?'money':v))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  if(sheetOpen)closeSheet();
  render();
  window.scrollTo(0,0);
@@ -863,7 +873,7 @@ function flags(){
  $('flags').innerHTML=s;
 }
 function theme(t){if(t)document.documentElement.setAttribute('data-theme',t)}
-var nav=VIEWS.map(function(v){return '<a href="#'+v[0]+'"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="'+v[2]+'"/></svg><span>'+v[1]+'</span></a>'}).join('');
+var nav=VIEWS.filter(function(v){return v[0]!=='settle'}).map(function(v){return '<a href="#'+v[0]+'"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="'+v[2]+'"/></svg><span>'+v[1]+'</span></a>'}).join('');
 document.querySelectorAll('.tabs').forEach(function(n){n.innerHTML=nav});
 
 function setBase(base){
@@ -1547,11 +1557,10 @@ function renderMoney(){
  $('mOuts').innerHTML='<div class="catsums">'+sums+'</div>'+(outs.length?'<ul class="mlist">'+outs.map(mRow).join('')+'</ul>':'<p class="muted small">No spending yet.</p>');
  $('mNames').innerHTML=names.map(function(n){return '<option value="'+esc(n)+'"></option>'}).join('');
  $('mChips').innerHTML=names.map(function(n,i){return '<button type="button" class="chip" id="mn_'+i+'" data-m="name" data-name="'+esc(n)+'">'+esc(n)+'</button>'}).join('');
- var share=spent/N;
- $('mPeople').innerHTML=names.length?'<p class="small muted">Spending split equally between '+N+' people: '+inr(share)+' each.</p><ul class="mlist">'+names.map(function(n){
-  var put=ins.filter(function(e){return e.who===n}).reduce(function(a,e){return a+e.amt},0),d=put-share;
-  return '<li><span class="mmain"><b>'+esc(n)+'</b><span class="small muted">put in '+inr(put)+'</span></span><b class="num '+(d<-0.5?'minus':'plus')+'">'+(Math.abs(d)<0.5?'Settled':d>0?'gets back '+inr(d):'owes '+inr(-d))+'</b></li>';
- }).join('')+'</ul>':'<p class="muted small">Names appear here once money is added or spent.</p>';
+ var c=mCalc();
+ $('mPeople').innerHTML=c.list.length?'<p class="small muted">Equal share: '+inr(c.share)+' each ('+inr(c.S)+' spent between '+c.cnt+').</p><ul class="mlist">'+c.list.map(function(p){
+  return '<li><span class="mmain"><b>'+esc(p.n)+'</b><span class="small muted">put in '+inr(p.put)+'</span></span><b class="num '+(p.net<-0.5?'minus':'plus')+'">'+sResult(p)+'</b></li>';
+ }).join('')+'</ul><div class="row" style="margin-top:10px"><a class="btn primary" href="#settle">Who owes whom</a></div>':'<p class="muted small">Names appear here once money is added or spent.</p>';
  mForm();
 }
 function mForm(){
@@ -1612,6 +1621,74 @@ function mFromHash(){
  show();
  mToast(n<0?'That update link could not be read.':n?n+(n>1?' entries':' entry')+' updated from the link.':'Already up to date.',null);
 }
+
+/* ---------- settle up: what each person put in and paid, and who owes whom ---------- */
+var sPerson='';
+/* Rules: everyone's share is the total spent divided equally. A person's money is what they put in the
+   group fund plus the bills they paid from their own pocket. The fund pays bills first; any bills past the
+   fund count as paid from the payers' own pockets, in proportion to what each paid. */
+function mCalc(){
+ var names=mNamesList(),by={};
+ names.forEach(function(n){by[n.toLowerCase()]={n:n,invest:0,bills:[],pocket:0,fundBills:0}});
+ mLive().forEach(function(e){
+  var p=by[e.who.toLowerCase()];if(!p)return;
+  if(e.k==='in'){if(!e.p)p.invest+=e.amt}
+  else{p.bills.push(e);if(e.p)p.pocket+=e.amt;else p.fundBills+=e.amt}
+ });
+ var list=names.map(function(n){return by[n.toLowerCase()]}),F=0,B=0,O=0;
+ list.forEach(function(p){F+=p.invest;B+=p.fundBills;O+=p.pocket});
+ var X=Math.max(0,B-F),S=B+O,cnt=Math.max(N,list.length),share=S/cnt;
+ list.forEach(function(p){
+  p.extra=B>0?p.fundBills*X/B:0;
+  p.own=p.pocket+p.extra;
+  p.paid=p.pocket+p.fundBills;
+  p.put=p.invest+p.own;
+  p.net=p.put-share;
+ });
+ var cr=list.filter(function(p){return p.net>0.5}).map(function(p){return {n:p.n,v:p.net}}).sort(function(a,b){return b.v-a.v}),
+  db=list.filter(function(p){return p.net<-0.5}).map(function(p){return {n:p.n,v:-p.net}}).sort(function(a,b){return b.v-a.v}),
+  pays=[],i=0,j=0;
+ while(i<db.length&&j<cr.length){
+  var m=Math.min(db[i].v,cr[j].v);
+  if(Math.round(m)>=1)pays.push({from:db[i].n,to:cr[j].n,amt:Math.round(m)});
+  db[i].v-=m;cr[j].v-=m;
+  if(db[i].v<0.5)i++;
+  if(cr[j].v<0.5)j++;
+ }
+ return {list:list,F:F,S:S,B:B,share:share,cnt:cnt,pays:pays,back:cr.slice(j).filter(function(x){return x.v>=0.5}),fundLeft:Math.max(0,F-B)};
+}
+function sResult(p){var d=Math.round(p.net);return d===0?'Settled':d>0?'gets '+inr(d):'owes '+inr(-d)}
+function sText(){
+ var c=mCalc();
+ return 'Trip settle-up: '+inr(c.S)+' spent, '+inr(c.share)+' each.\n'+(c.pays.length?c.pays.map(function(x){return x.from+' pays '+x.to+' '+inr(x.amt)}).join('\n'):'Everyone is settled.')+(c.back.length?'\nFrom the unspent fund: '+c.back.map(function(x){return x.n+' gets '+inr(x.v)}).join(', '):'');
+}
+function sPays(rows){return rows.length?'<ul class="mlist">'+rows.join('')+'</ul>':''}
+function renderSettle(){
+ var c=mCalc(),names=c.list.map(function(p){return p.n}),me=c.list.filter(function(p){return p.n===sPerson})[0],h='';
+ if(!me)sPerson='';
+ var chips='<div class="chips wrap"><button type="button" class="chip" data-m="sp" data-name="" aria-pressed="'+(!me)+'" id="sp_all">Everyone</button>'+names.map(function(n,i){return '<button type="button" class="chip" id="sp_'+i+'" data-m="sp" data-name="'+esc(n)+'" aria-pressed="'+!!(me&&me.n===n)+'">'+esc(n)+'</button>'}).join('')+'</div>';
+ var stray=c.list.filter(function(p){return MNAMES.indexOf(p.n)<0});
+ var warn=stray.length?'<p class="small issue">'+esc(stray.map(function(p){return p.n}).join(', '))+(stray.length>1?' are':' is')+' not one of the six names. If that is a typo, edit those entries on the Money page.</p>':'';
+ if(!c.S&&!c.F){$('sBody').innerHTML=chips+'<div class="card"><p class="muted">Nothing to settle yet. Add the money put in and the bills on the Money page.</p><div class="row" style="margin-top:10px"><a class="btn primary" href="#money">Go to Money</a></div></div>';return}
+ if(!me){
+  h=chips+warn+'<div class="card"><div class="sgrid"><span class="catsum"><span class="small muted">Total spent</span><b class="num">'+inr(c.S)+'</b></span><span class="catsum"><span class="small muted">Equal share each</span><b class="num">'+inr(c.share)+'</b></span><span class="catsum"><span class="small muted">Put in the fund</span><b class="num">'+inr(c.F)+'</b></span><span class="catsum"><span class="small muted">Fund left</span><b class="num">'+inr(c.fundLeft)+'</b></span></div></div>'
+  +'<h2>Who pays whom</h2><div class="card">'+(c.pays.length||c.back.length?sPays(c.pays.map(function(x){return '<li><span class="mmain"><b>'+esc(x.from)+' pays '+esc(x.to)+'</b></span><b class="num">'+inr(x.amt)+'</b></li>'}).concat(c.back.map(function(x){return '<li><span class="mmain"><b>'+esc(x.n)+' gets back</b><span class="small muted">from the unspent fund</span></span><b class="num plus">'+inr(x.v)+'</b></li>'}))):'<p class="muted">Everyone is settled.</p>')+'<div class="row" style="margin-top:10px"><a class="btn" data-m="swa" id="sWa" href="https://wa.me/" target="_blank" rel="noopener">Send on WhatsApp</a></div></div>'
+  +'<h2>Each person</h2><div class="card"><ul class="mlist">'+c.list.map(function(p,i){return '<li><button type="button" class="rowbtn" id="spr_'+i+'" data-m="sp" data-name="'+esc(p.n)+'"><b>'+esc(p.n)+'</b><span class="small muted">put in '+inr(p.invest)+' · paid bills '+inr(p.paid)+'</span></button><b class="num '+(p.net<-0.5?'minus':'plus')+'">'+sResult(p)+'</b></li>'}).join('')+'</ul></div>';
+ }else{
+  var d=Math.round(me.net),out=c.pays.filter(function(x){return x.from===me.n}),inn=c.pays.filter(function(x){return x.to===me.n}),back=c.back.filter(function(x){return x.n===me.n})[0];
+  h=chips+warn+'<div class="card balcard"><span class="small muted">'+esc(me.n)+'</span><div class="mbal num '+(d<0?'minus':'')+'">'+(d===0?'Settled':(d>0?'Gets ':'Owes ')+inr(Math.abs(d)))+'</div><span class="small muted">Paid '+inr(me.paid)+' in bills · Put '+inr(me.invest)+' in the fund</span></div>'
+  +'<h2>What to do</h2><div class="card">'+(out.length||inn.length||back?sPays(out.map(function(x){return '<li><span class="mmain"><b>Pay '+esc(x.to)+'</b></span><b class="num minus">'+inr(x.amt)+'</b></li>'}).concat(inn.map(function(x){return '<li><span class="mmain"><b>Gets from '+esc(x.from)+'</b></span><b class="num plus">'+inr(x.amt)+'</b></li>'}),back?['<li><span class="mmain"><b>Gets back</b><span class="small muted">from the unspent fund</span></span><b class="num plus">'+inr(back.v)+'</b></li>']:[])):'<p class="muted">Nothing to pay or collect.</p>')+'</div>'
+  +'<h2>How it adds up</h2><div class="card"><ul class="mlist">'
+  +'<li><span class="mmain"><b>Put in the group fund</b></span><b class="num">'+inr(me.invest)+'</b></li>'
+  +'<li><span class="mmain"><b>Bills paid from own pocket</b>'+(me.extra>0.5?'<span class="small muted">includes '+inr(me.extra)+' of bills that went past the fund</span>':'')+'</span><b class="num">'+inr(me.own)+'</b></li>'
+  +'<li><span class="mmain"><b>Total put in</b></span><b class="num">'+inr(me.put)+'</b></li>'
+  +'<li><span class="mmain"><b>Equal share of the trip</b><span class="small muted">'+inr(c.S)+' ÷ '+c.cnt+'</span></span><b class="num minus">−'+inr(c.share)+'</b></li>'
+  +'<li><span class="mmain"><b>'+(d===0?'Settled':d>0?'Gets back':'Owes')+'</b></span><b class="num '+(d<0?'minus':'plus')+'">'+inr(Math.abs(d))+'</b></li></ul></div>'
+  +'<h2>Bills '+esc(me.n)+' paid</h2><div class="card">'+(me.bills.length?'<ul class="mlist">'+me.bills.map(function(e){return '<li><span class="mmain"><b>'+esc(mCatName(mCat(e))+(e.note?' · '+e.note:''))+'</b><span class="small muted">'+mWhen(e.t)+(e.p?' · own pocket':'')+'</span></span><b class="num">'+inr(e.amt)+'</b></li>'}).join('')+'</ul>':'<p class="muted">No bills paid by '+esc(me.n)+'.</p>')+'</div>';
+ }
+ h+='<p class="small muted" style="margin-top:14px">How this is worked out: the equal share is everything spent divided by '+c.cnt+'. A person\'s money is what they put in the fund plus bills they paid from their own pocket. The fund pays bills first; bills past the fund count as paid by whoever paid them.</p>';
+ $('sBody').innerHTML=h;
+}
 document.addEventListener('submit',function(e){if(e.target.id==='mFormEl'){e.preventDefault();mSubmitForm()}});
 document.addEventListener('click',function(ev){
  var b=ev.target.closest('[data-m]');if(!b)return;
@@ -1628,6 +1705,8 @@ document.addEventListener('click',function(ev){
   if(mEdit===e.id)mReset();
   mStore();renderMoney();mToast('Entry deleted.',before);
  }
+ else if(a==='sp'){sPerson=b.dataset.name||'';renderSettle();window.scrollTo(0,0)}
+ else if(a==='swa'){b.href='https://wa.me/?text='+encodeURIComponent(sText())}
  else if(a==='undo'&&mUndo){var old=mClean(JSON.parse(mUndo)),t=Date.now(),keep={};old.forEach(function(x){keep[x.id]=x});
   money=money.map(function(x){var o=keep[x.id];if(!o){x.del=1;x.u=t;return x}if(JSON.stringify(o)!==JSON.stringify(x))o.u=t;return o});
   mUndo=null;$('toast').hidden=true;mStore();renderMoney()}
